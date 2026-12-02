@@ -1,0 +1,36 @@
+M0/M1 AUTOMATED ACCEPTANCE ? November 15, 2026
+
+Status: AUTOMATED_PASS_PENDING_HUMAN_REVIEW
+All recorded automated checks pass. Human annotation and motion/appearance review
+are pending; M1 is not marked complete.
+
+- 12 numerical tests pass (test log included).
+- Refined mesh: 510 vertices, 940 triangles; minimum angle 16.091 degrees.
+- Motion weight calibrated over 0.1, 1, 10, 100, 1000. Selected 1; candidate 0.1 fails.
+- Source-neutral image error remains zero, with no uncovered pixels.
+- All 250 motion frames pass geometry, tracking and mask checks.
+- Zero foldovers; minimum determinant 0.262623.
+- Maximum normalized control RMSE 0.009548 (limit .02).
+- Maximum normalized control error 0.012588 (limit .05).
+- No mouth polygon intersections or alpha leakage outside solved lips detected.
+- First 100-frame cycle render p95: 0.192 seconds/frame (limit 2).
+- Full 250-frame render p95: 0.195 seconds/frame.
+- At most 9 solver iterations (limit 30); no failed frames.
+- Wall time including PNG/video and diagnostics: 52.6 seconds.
+- Peak process working set: 136.0 MiB.
+- Video decoded to exactly 250 frames at 25 fps.
+
+These are authored pose transitions with no audio. M2 sync gates are not assessed.
+Runtime results concern this machine and working resolution, not real-time claims.
+The closed geometric strip remains positive, about 1.46 pixels at its center with
+this calibrated motion weight. Whether the rendered result reads as closed is an
+explicit visual-review item, not a numerical conclusion.
+
+The selected compositor is unchanged from column 3. The calibrated weight and
+refined mesh can slightly change the final appearance; an old/new comparison is
+included for review. Future weight-comparison arms must use shared settings and
+targets. No protected-region or contour-aware advantage has been measured.
+
+Reproduce using README's M0/M1 motion acceptance review commands. Config, raw frame
+metrics, solver histories, shared targets, code hashes and hardware information
+are saved with this run. PNG source frames stay in the workspace's frames folder.

@@ -1,0 +1,11 @@
+Procedural teeth implementation and painted-portrait review
+
+37 tests pass. Final four outputs: runs/teeth-003/{mona_lisa,rembrandt,young_woman}, runs/teeth-004/van_gogh. All 441 frames pass original geometry gates, original cavity mask and new dental-mask validation; zero holes and zero protected pixel differences before encoding. Twelve packaged MP4s contain audio and video.
+
+Deterministic upper/lower dental arches with soft lip occlusion, fixed material coordinates, local painted texture/color fitting and jaw-following lower teeth. No generative image model, donor teeth or manual tooth assets. Bright-interior extraction disabled for paintings after Van Gogh green paint produced a false positive. Teeth are a generic prior, not recovered hidden anatomy.
+
+Van Gogh inner/outer lips corrected from moustache detection to painted M contour; overlapping side-jaw point moved below lip. Exact correction recorded in data/gallery/portrait_corrections/van_gogh.json. Van Gogh comparison uses corrected mesh on both sides. Earlier failed experiments retained, excluded from review.
+
+Review: runs/painted_teeth_review/index.html. Copied and SHA256-verified C:/Users/Joshua Zhou/Downloads/painted_teeth_review.zip (8,187,960 bytes), f683387d59a831d2488c5db2e4b8dc80725c1b6f05d34c16dc49e859d2f9c47c.
+
+Static previews inspected. Geometry and containment pass; tooth appearance remains visibly stylized in enlarged views. Temporal/anatomical naturalness requires user review. Independent timing accuracy not measured; M2 gates not declared passed.

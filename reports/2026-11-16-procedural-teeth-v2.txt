@@ -1,0 +1,9 @@
+Procedural teeth V2
+
+Replaced flat bands with individual central/lateral incisors, canines and visible premolars; rounded incisal corners, type-specific widths/lengths, convex crown shading and lip shadows. Narrower lower row follows jaw lateral/descent with hinge-based foreshortening and recession. Upper row remains attached to upper face. Generic procedural 2.5D geometry, not recovered dental anatomy. Painted portraits only; Van Gogh M contour correction retained.
+
+39 tests passed, including occlusion, unchanged protected pixels, upper-crown geometry stability under lip movement, lower-jaw response, separate crown edges, and subpixel temporal continuity. All 441 rendered frames pass geometry and mouth/dental masks; no uncovered pixels or protected-pixel differences before encoding. Twelve packaged MP4s have audio/video and duration differences <= one frame. Source motion and audio unchanged; no new alignment accuracy claim.
+
+Final runs: runs/teeth-005, comparisons left V1/right V2. Review: runs/painted_teeth_v2_review/index.html. Verified Windows Downloads archive painted_teeth_v2_review.zip, 8,241,351 bytes, SHA256 93bcba67ca7fd5b14f58473ed2474fa1dc541bb6716f3808ba35fd7ad9d5355c.
+
+Static previews inspected; crown boundaries and depth are clearer. Human visual/motion review pending; enlarged views remain stylized, not photorealistic dentistry.

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-15",
+  "reviewer": "user",
+  "feedback_verbatim": "yes all good",
+  "review_package": "m1-review-001.zip",
+  "gate_report_hash": "d9139def4ad9ac26c47b6203dc2b841687f45835888c368ccfe3c5a56b50d0f1",
+  "source_run": "m1-vermeer-static-001",
+  "annotation_hash_reviewed": "152463e75c52e1a77f20ed9a49caa1885e2271660e893f133a6e1ab5aeb052c2",
+  "accepted_review_items": [
+    "Full motion cycle: smoothness and absence of visible seams, doubled lips, pasted interior, torn texture or flicker",
+    "Closed pose appearance",
+    "Lip/jaw landmarks and protected-feature region placement"
+  ],
+  "milestones": {
+    "M0": "COMPLETE",
+    "M1": "COMPLETE"
+  },
+  "scope": "Vermeer baseline at 433x512 with calibrated mesh, motion weight 1 and selected textured interior. Does not approve other portraits, speech synchronization or research claims.",
+  "next_milestone": "M2: consenting speaker recording, checked transcript, documented timing, baseline speech clip and synchronization audit"
+}

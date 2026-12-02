@@ -1,0 +1,31 @@
+﻿# Python environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded tools, models, and credentials
+.tools/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data, model runs, and derived media
+/data/
+/runs/
+**/*.zip
+*.wav
+*.mp3
+*.mp4
+*.mov
+
+# Local handoff and transient logs
+/IMPLEMENTATION_HANDOFF.txt
+/mfa-*.log
+/mfa-*-help.txt

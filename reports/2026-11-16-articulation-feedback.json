@@ -1,0 +1,10 @@
+{
+  "reviewer": "user",
+  "date": "2026-11-16",
+  "package": "articulation-review-001.zip",
+  "feedback_verbatim": "B P M are the only ones that dont look good they need to be more compressed and pursed lips",
+  "appearance_accepted": ["open", "wide", "rounded", "labiodental"],
+  "revision_required": ["closed"],
+  "scope": "Pose appearance preference; not independent phoneme timing accuracy or blanket annotation validation",
+  "next_review": "closure-review-001.zip"
+}

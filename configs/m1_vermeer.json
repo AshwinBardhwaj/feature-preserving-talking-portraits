@@ -1,0 +1,22 @@
+{
+  "long_edge": 512,
+  "grid_spacing": 25,
+  "motion_weight": 1.0,
+  "gamma": 1.0,
+  "compositor": "textured_reveal",
+  "max_iterations": 30,
+  "gates": {
+    "neutral_mae": 0.00392156862745098,
+    "neutral_bad_fraction": 0.001,
+    "min_determinant": 0.05,
+    "anchor_error": 0.0001,
+    "tracking_rmse_normalized": 0.02,
+    "tracking_max_normalized": 0.05,
+    "linear_residual": 1e-08,
+    "neutral_seconds": 2.0,
+    "mesh_seconds": 10.0
+  },
+  "threshold_provenance": "IMPLEMENTATION_HANDOFF.txt; proposed criteria frozen 2026-11-15, not observed results",
+  "refine_mesh": true,
+  "calibration": "runs/m1-calibration-001/sweep.json"
+}

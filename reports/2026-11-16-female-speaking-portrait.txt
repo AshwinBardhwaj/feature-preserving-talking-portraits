@@ -1,0 +1,24 @@
+FEMALE-VOICE SPEAKING PORTRAIT ? November 16, 2026
+
+Reader amycsj, official LibriSpeech speaker 2094 (metadata F), Adam Bede by
+George Eliot, Book 1 Chapter 6. Catalog: https://librivox.org/adam-bede-by-george-eliot/
+Utterance 2094-142345-0052; 6.53 seconds, mono 16 kHz. No clipped samples.
+Exact supplied transcript and CC BY 4.0 credit/license files are included.
+
+MFA aligned 19 words and 72 phone/silence intervals. Five bilabial closures are
+sampled explicitly with quantization logged. All five reviewed shapes are used,
+including compressed/pursed B/P/M and the adjacent-painted-lip contact layer.
+The prior speaking clip remains intact.
+
+All 164 frames pass geometry, tracking, cavity-mask and contact-mask checks.
+Minimum determinant 0.154607; max normalized RMSE 0.012236;
+max control error 0.021590; max iterations 10.
+Render p95 0.220s/frame; render wall time 35.5s;
+peak process working set 144.8 MiB. Eighteen tests pass.
+Video is 164 frames at 25 fps = 6.56 seconds; audio 6.53 seconds, a 30 ms end
+mismatch within the 40 ms gate. No audio-start shift; decoded correlation lag
+0 samples. This encoding check is not a phonetic accuracy measurement.
+
+Visual speech review and independent human boundary references remain pending.
+M2 is not marked complete on the basis of numerical or encoding checks alone.
+Two videos are provided: speaking_portrait.mp4 and speaking_diagnostic.mp4.

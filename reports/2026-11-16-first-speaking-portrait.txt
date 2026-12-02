@@ -1,0 +1,33 @@
+M2 FIRST SPEAKING PORTRAIT ? November 16, 2026
+
+Delivered speaking_portrait.mp4 and speaking_diagnostic.mp4, both with the approved
+6.16-second recording. 154 frames at 25 fps. MFA 3.4.3 align_one produced 16 word
+and 73 phone/silence intervals using matching english_us_arpa models.
+
+Implementation: strict TextGrid import and transcript verification; explicit ARPA
+pose mapping; bounded 40ms interpolation shortened for short phones; sampled
+bilabial closures with quantization recorded. Our mesh/rendering is classical;
+MFA supplies acoustic timing. No speech model training or neural face generation.
+
+Validation: 16 tests pass. All 154 frames satisfy geometry/tracking/mask checks.
+Minimum determinant 0.262623; maximum normalized RMSE
+0.009548; maximum control error 0.012588.
+Maximum iterations 9. Frame-render p95 0.196s.
+Render wall time 32.5s; peak working set
+142.0 MiB. No failed/frozen fallback frames.
+Both files contain video and audio streams with matching durations within one
+frame. Decoded audio has zero sample cross-correlation lag relative to source;
+AAC end padding is documented separately and is not an alignment-accuracy metric.
+
+M2 status: REVIEW REQUIRED, not complete. Visual synchronization and independent
+human boundary timing references remain pending. Median and p95 timing errors
+are null, not zero. Blank reference fields are supplied in timing_audit.csv.
+The new wide/rounded speech poses have numerical validation but need visual review.
+
+Environment issue: interrupted initial installation resumed successfully. MFA's
+Windows executable wrapper and nested quotes failed with a workspace path that
+contains spaces. tools/run_mfa.py narrowly fixes quoted argv[0] for verified files;
+no acoustic model or scoring changes. Failure logs are retained.
+
+Source/model license links and hashes are included. Reproduction commands are in
+README.md; separate aligner package lock is requirements-aligner-explicit.txt.

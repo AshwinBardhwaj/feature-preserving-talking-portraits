@@ -1,0 +1,78 @@
+OWN SPEECH-TO-MOUTH MODEL: IMPLEMENTATION AND DATA GATE
+
+User approved training our own predictor rather than adopting pretrained
+speech-to-animation weights. This extends the original classical-rendering scope.
+The ARAP mesh deformation and portrait compositor remain our rendering pipeline.
+
+Implemented
+- portraits.learned_motion: phoneme-only ridge baseline and contextual regression
+  using current/neighbor phonemes, duration, and within-phone phase. Coefficients
+  are fitted from scratch with NumPy/SciPy, without a pretrained speech encoder.
+- portraits.prepare_motion: measured mesh normalization, stable-face rigid-motion
+  removal, mouth-plane projection, and 32 normalized lip/jaw displacement targets.
+- Speaker-disjoint train/validation/test enforcement; hashes and duplicate-file
+  checks; regularization selection uses validation only. Test metrics include
+  per-clip position and velocity RMSE in normalized units.
+- Retargeting function transfers normalized predicted displacements into the
+  portrait's rotated mouth coordinate system.
+
+Data access verified 2026-11-16
+VOCASET download redirects to login:
+https://voca.is.tue.mpg.de/download.php
+Registration and dataset license must be completed by the user.
+https://voca.is.tue.mpg.de/license.html
+The public NVIDIA Claire dataset endpoint also returned HTTP 401 anonymously.
+No restricted dataset, pretrained motion model, or generated teacher labels have
+been downloaded. No real training run or held-out accuracy result exists yet.
+
+Requested VOCASET package
+data_verts.npy, raw_audio_fixed.pkl, templates.pkl, subj_seq_to_idx.pkl
+These filenames are documented in the FaceFormer dataset-preparation instructions:
+https://github.com/EvelynFan/FaceFormer#data
+This reference is for the data layout only; we are not adopting FaceFormer code,
+weights, architecture, or its pretrained speech encoder.
+Official dataset and reference subject splits:
+https://github.com/TimoBolkart/voca#data
+
+Once the data folder is available
+1. Inspect native archive structure and licenses; record hashes. Implement the
+   native adapter against the actual files, not an assumed pickle schema.
+2. Inspect neutral mesh and mark 32 matching lip/jaw vertices plus stable upper
+   face vertices. Verify audio/mesh time origin and units. Save a landmark figure
+   for review. No topology vertex IDs are guessed in the present implementation.
+3. Recover transcripts and force-align training audio with MFA. MFA remains an
+   existing timing tool; the motion predictor is ours. Inspect alignment samples.
+4. Prepare corpus, train baseline and contextual regressor, evaluate held-out
+   speakers. Report sentence overlap explicitly; do not claim unseen-text
+   generalization from a speaker-only split.
+5. Inspect measured/predicted trajectories, mouth closure timing, and variance
+   loss. If the baseline underfits, extend temporal modeling using measured data.
+6. Connect trained inference to the renderer after retargeting limits and contact
+   behavior are validated. Produce the same female-clip comparison with audio.
+7. Require geometry/mask/performance checks and user visual review. M2 remains
+   incomplete; neither low regression error nor smooth motion proves lip-sync.
+
+Commands (after native data adapter and reviewed source manifest exist)
+.venv-animation\Scripts\python.exe -m portraits.prepare_motion --source data/motion/source.json --output data/motion/prepared
+.venv-animation\Scripts\python.exe -m portraits.learned_motion --manifest data/motion/prepared/manifest.json --output runs/learned-motion-001
+
+Source manifest contract
+Top level: target_source="measured_geometry", dataset_url, license_record,
+landmarks_reviewed=true, timing_origin_verified=true, control_vertex_ids (32),
+stable_vertex_ids (>=4 non-collinear upper-face vertices), up_hint (3D vector).
+clips: id, speaker, split (train/validation/test), vertices, neutral, timestamps,
+textgrid, audio, sha256 (hash keyed by each of those five paths).
+Paths are relative to source manifest. NPY files must not contain object arrays.
+vertices: frames x vertices x 3; neutral: vertices x 3; timestamps: frames,
+seconds relative to audio start. TextGrid must contain a phones interval tier.
+Prepared targets: neutral-subtracted displacement, frames x 32 x 2.
+Control order matches articulation.py: 7 inner upper, 7 inner lower, 4 jaw,
+7 outer upper, 7 outer lower. Mouth-plane projection cannot capture all 3D
+protrusion or synthesize teeth/tongue; the interior renderer remains a separate
+limitation and must be evaluated visually.
+
+Testing
+Synthetic unit-test arrays test numerical invariance, learning algebra, target
+shape handling, speaker leakage rejection, and test-set isolation. They are
+not evidence of learned speech accuracy and are never installed as model weights.
+The current data gate prevents honest real-data training and a new review video.

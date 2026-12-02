@@ -1,0 +1,16 @@
+SMOOTH FEMALE SPEECH — November 16, 2026
+
+Replaced short independent phoneme transitions with continuous contextual pose
+weights and smooth closure envelopes. Source recording, aligner intervals, mesh,
+pose library and motion penalty are retained. Audio is not slowed.
+
+392 frames at 60 fps; 392 accepted frames;
+failed frame IDs: []. Render p95 0.262s.
+At matched 60 Hz target sampling, acceleration RMS decreased by
+85.5% and jerk RMS by
+90.2%. All five bilabial holds survive.
+These are motion diagnostics, not perceptual quality or alignment accuracy.
+
+19 tests pass. Stream frame count/durations pass; decoded audio offset 0 samples.
+Visual connectedness and lip-sync review remain pending. Original outputs and
+raw MFA boundaries are preserved. See README for reproduction commands.

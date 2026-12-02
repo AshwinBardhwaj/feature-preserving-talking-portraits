@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-15",
+  "reviewer": "user",
+  "comparison": "runs/interior-comparison-001",
+  "feedback_verbatim": "column 3 looks the best",
+  "selected_compositor": "textured_reveal",
+  "decision": "Use the reviewed column-3 treatment as the default for new renders.",
+  "scope": "Relative visual preference on the displayed Vermeer static comparison; not annotation approval, a blinded study, or full milestone acceptance.",
+  "previous_outputs": "Preserved unchanged"
+}

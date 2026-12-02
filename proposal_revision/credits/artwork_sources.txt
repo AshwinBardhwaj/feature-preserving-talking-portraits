@@ -1,0 +1,78 @@
+ARTWORK AND METHOD SOURCE REGISTER
+Feature-Preserving Talking Portraits — CS180/280A, Fall 2026
+Sources checked and reproductions downloaded: November 13, 2026.
+Proposed artwork set; selection may change after experiments.
+
+[1] Leonardo da Vinci
+Exact Louvre title: Portrait de Lisa Gherardini, épouse de Francesco del
+Giocondo, dit La Joconde ou Monna Lisa (commonly Mona Lisa).
+Date: 1503–1519, following the Louvre collection record.
+Collection: Musée du Louvre, Paris; INV 779 / MR 316.
+Object: https://collections.louvre.fr/ark:/53355/cl010062370
+Reproduction source: https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg
+Image: https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg
+Downloaded file: artwork/mona_lisa.jpg — 2835 × 4289 pixels.
+Rights statement: Wikimedia Commons identifies this faithful reproduction
+of a public-domain two-dimensional artwork as public domain, with Public
+Domain Mark 1.0. The file credits Musée du Louvre as source/photographer.
+The Commons file dates the work 1503–1506; this proposal follows the wider
+1503–1519 range in the museum record. Commons is the documented download
+source; no Louvre website photograph license is claimed for other files.
+
+[2] Johannes Vermeer
+Title: Girl with a Pearl Earring.
+Date: c. 1665. Collection/inventory: Mauritshuis, The Hague, 670.
+Object and reuse terms:
+https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/
+Image: https://www.mauritshuis.nl/media/wlola5to/0670_repro_2.jpg
+Downloaded file: artwork/girl_pearl.jpg — 2112 × 2500 pixels.
+Rights statement: the museum permits website-image downloads for
+non-commercial use, including research, study, and educational purposes.
+Required publication credit: Mauritshuis, The Hague.
+This museum reproduction is used under those terms; it is not represented
+here as a CC0 release. Commercial use requires separate museum contact.
+The museum describes the work as a tronie, rather than an identified sitter.
+A signature-detail file was inspected and rejected; only the full
+reproduction listed above is included in this package.
+
+[3] Vincent van Gogh
+Title: Self-Portrait. Date: 1889.
+Collection: National Gallery of Art, Washington; accession 1998.74.5.
+Object: https://www.nga.gov/artworks/106382-self-portrait
+Image:
+https://api.nga.gov/iiif/54ee6643-e0f9-4b92-a1d2-441e5108724d/full/full/0/default.jpg
+Downloaded file: artwork/van_gogh.jpg — 3142 × 4096 pixels.
+Rights statement: the NGA object page identifies the object's media as
+free and in the public domain. Selected for facial visibility, available
+resolution, and visibly directional brushwork.
+
+All figure crops derive from these downloaded RGB reproductions. Cropping
+and resizing were used for layout; diagram overlays are manually placed
+schematics. No generated painting approximations are included. The images
+provide no geometry, motion annotations, or unseen mouth anatomy.
+
+[4] Olga Sorkine and Marc Alexa. As-Rigid-As-Possible Surface Modeling.
+Eurographics Symposium on Geometry Processing, 2007, pp. 109–116.
+https://doi.org/10.2312/SGP/SGP07/109-116
+Author project page: https://igl.ethz.ch/projects/ARAP/
+Used as conceptual background for a proposed shape-distortion penalty;
+this proposal does not claim an implementation or evaluation of ARAP.
+
+FIGURE-GENERATION SOURCE
+Chen Liu, figures4papers:
+https://github.com/ChenLiu-1996/figures4papers
+Commit: e78584f4c1432fb9f9a10f021a2e3f8fa4dfcb15
+Skill: scientific-figure-making/SKILL.md
+Conventions: references/api.md and references/design-theory.md.
+License: Creative Commons Attribution-NonCommercial 4.0 International.
+https://creativecommons.org/licenses/by-nc/4.0/
+The adapted style implementation is source/publication_style.py. Changes:
+US Letter page geometry, smaller print labels, muted protection blue,
+motion-control coral, and fixed page bounds instead of tight cropping.
+The upstream license is included as figures4papers_LICENSE.txt.
+
+AUDIO
+No clip has been selected or recorded. Planned source: a short, clean
+team-member recording with matching transcript. Speaker consent and
+reuse permission must be documented before capture. No timing/alignment
+result is represented in the figures.

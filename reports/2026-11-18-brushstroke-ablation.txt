@@ -1,0 +1,15 @@
+Brushstroke-aware and directional ARAP, 2026-11-18
+
+Training deferred at user request. No VOCASET training performed. Mesh archive exists; matched speech audio missing.
+45 tests passed. 24 review videos verified with audio, exact expected frame counts, durations within one frame; local HTML links and editor JS syntax checked.
+Both new automatic variants: all 882 frames pass geometry/mask gates. Uniform baseline all 441 pass. Authored baseline fails solver convergence on Van Gogh frames 76-78; retained and flagged, no mask retuning, no folds. All frames retain protected pixels and have no holes.
+Manual overrides affect scalar stiffness, not image-derived directional confidence. Equal rigidity budget; same targets/audio/teeth/anchors in every arm.
+Measured reduction in mean along-stroke RMS strain relative to uniform:
+mona_lisa: {"auto": 11.2, "anisotropic": 7.36}
+van_gogh: {"auto": 1.56, "anisotropic": 4.1}
+rembrandt: {"auto": 2.35, "anisotropic": 6.0}
+young_woman: {"auto": 9.53, "anisotropic": 7.67}
+
+Directional improves on automatic isotropic for Van Gogh and Rembrandt, but not on Mona Lisa/Vermeer along-strain; it improves tracking relative to automatic on all four. Do not claim a universal aesthetic winner. Strain is a proxy, not human-rated brushstroke fidelity. Static overlays/previews inspected; user motion/appearance review pending.
+Verified archive: C:\Users\Joshua Zhou\Downloads\brushstroke_review.zip
+SHA256 1a88ee472a1a7fe250210520c2be9e698d22362d217b9043fad9cc9eda245424

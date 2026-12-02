@@ -1,0 +1,27 @@
+ARTICULATION REFINEMENT ? November 16, 2026
+
+User observation: speech timing is recognizable, but the mouth mostly moves
+vertically rather than forming convincing sounds. This review addresses pose
+representation first; the existing speaking clip remains preserved.
+
+Added fourteen provisional outer-lip controls, keeping the eighteen accepted
+inner-lip/jaw controls unchanged. New targets independently vary width, opening,
+lip thickness, upper/lower motion allocation, and jaw displacement. Five shapes:
+B/P/M closure, open vowel, wide vowel, rounded lips, and F/V approximation.
+The selected textured interior and motion penalty 1 are retained.
+
+All five static poses and all 250 rehearsal frames pass geometry, tracking and
+mask gates. The refined mesh has 514 vertices and 948 triangles; minimum angle
+15.46 degrees. Seventeen tests pass. The ten-second 25 fps rehearsal was encoded
+and decoded to exactly 250 frames. Higher-weight feasibility trials are retained,
+including a failed weight-100 closure; these are not silently omitted.
+
+The new open/rounded shapes are visibly more distinct in the comparison sheet.
+The original painted highlight still deforms with the source texture. F/V is
+only a lower-lip/upper-edge approximation, not recovered tooth contact or 3D
+anatomy. Wider opening may still look rubbery; user review is required.
+
+Review old-left versus new-right mouth_shape_comparison.png, normal-size
+full_portrait_comparison.png, and articulation_rehearsal.mp4. Inspect the new
+outer boundaries in inner_outer_lip_controls.png. Do not replace the speech
+poses until the visual decision is recorded.

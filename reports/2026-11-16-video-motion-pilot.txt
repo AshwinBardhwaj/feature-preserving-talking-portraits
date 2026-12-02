@@ -1,0 +1,80 @@
+VIDEO-DERIVED TRAINING PILOT
+
+Implemented and ran a second data path while the user's VOCASET transfer runs.
+Source: RAVDESS real audio-video speech and published OpenFace 2.1.0 landmarks.
+This is a trained-from-scratch speech-to-motion regressor using an existing
+visual tracker as its annotation source. No pretrained speech-to-motion weights
+or pretrained speech encoder are used. MFA provides phoneme timing.
+
+Data and attribution
+Livingstone, S. R., & Russo, F. A. (2018). RAVDESS.
+https://zenodo.org/records/1188976
+Swanson, R., Livingstone, S. R., & Russo, F. A. (2019).
+RAVDESS Facial Landmark Tracking. https://zenodo.org/records/3255102
+Both: CC BY-NC-SA 4.0. Derived review video and figures retain that license.
+Artwork attribution: proposal_revision/credits/artwork_sources.txt.
+Downloaded original audio, complete tracking archive, and actor 02 speech video
+archive. All three passed their published MD5 checksums. Original record JSONs
+are stored in data/motion/ravdess, with licenses and file metadata.
+
+Pipeline
+- Select 96 neutral clips: four utterances from each of 24 actors.
+- Force-align known transcripts, extract pixel-space mouth/jaw observations.
+- Reject whole clips if confidence <0.9 or reference/timing validation fails.
+  All 96 clips passed these initial filters.
+- Remove 2D upper-face similarity motion. Interpolate inner mouth samples into
+  our control topology, normalize to rest mouth width, subtract prespeech pose.
+  Interpolation adds controls but does not add independent observations.
+- Train ridge coefficients from scratch; compare phone-only and contextual
+  models. 72 training clips, 8 validation clips, 16 test clips. Actors 19/20 are
+  validation; 02/21/23/24 are test. No actor crosses these sets.
+- Transfer predicted or tracked displacements onto the portrait's closed-mouth
+  rig and run our existing ARAP/compositing pipeline.
+
+Provisional numerical results
+Macro per-clip normalized position RMSE:
+  constant mean: 0.0474620
+  phone-only:    0.0403629
+  contextual:    0.0358051 (11.3% below phone-only)
+Velocity RMSE: 0.485885 phone-only, 0.411889 contextual (15.2% lower).
+Opening-change RMSE: 0.0716836 phone-only, 0.0579230 contextual.
+These compare to tracker estimates, not independently measured ground truth.
+
+Critical limits
+- Only two sentences. Test actors speak the same text as training actors.
+- Fourteen phonemes in the previous female demo have no training examples here.
+  Do not deploy this pilot on that recording or claim general speech quality.
+- A signal comparison on review actor 02 found video audio delayed 33.3125 ms
+  relative to the separately released audio-only WAV. The synced review uses
+  the original video soundtrack and queries predictions with the measured clock
+  offset. Other training/evaluation recordings have not had AV offsets audited;
+  the numerical results above remain provisional and timing gates are unpassed.
+- The model underestimates some opening peaks and still has abrupt transitions.
+  Held-out plots expose these failures; geometry acceptance is not naturalness.
+- 2D frontal jaw correspondences to a three-quarter painted face are approximate.
+  Lip protrusion/teeth/tongue cannot be recovered from these sparse 2D tracks.
+- Retargeting keeps a small positive inner gap to avoid collapsing triangles;
+  every correction is recorded. Interior appearance remains our compositor.
+
+Review
+runs/video-motion-pilot-001/review-synced/video_training_comparison.mp4
+Columns: actual held-out actor | tracked movement on portrait | learned movement.
+Review tracked transfer first to assess our rig/compositor, then predicted
+transfer to assess learning. The actor's source mouth is visible for comparison.
+contact_sheet.jpg and trajectories.png accompany the video.
+Historical unsynced review is preserved under review/ but is not packaged.
+No M2 acceptance is claimed. 27 software tests pass; visual review remains open.
+
+Reproduction (after archives are present; output folders must not exist)
+python -m portraits.video_motion audio
+Use tools/run_mfa.py align with the corpus, english_us_arpa dictionary and model,
+long_textgrid output to data/motion/ravdess/aligned; existing Windows wrapper.
+python -m portraits.video_motion prepare
+python -m portraits.learned_motion --manifest data/motion/ravdess/prepared/manifest.json --output runs/video-motion-pilot-001
+python tools/render_video_pilot.py
+
+Next steps
+Audit video/audio synchronization before expanding this training experiment.
+Use a phonetically richer audiovisual corpus or VOCASET for broad coverage.
+Separate success of real-motion transfer from success of learned prediction;
+if tracked transfer still looks wrong, fix geometry/anatomy before larger models.

@@ -1,0 +1,48 @@
+{
+  "tests": 52,
+  "normal_speech_frames": 441,
+  "stress_frames": 125,
+  "geometry_solves": 1698,
+  "rendered_comparison_frames": 2264,
+  "geometry_failures": 0,
+  "mask_failures": 0,
+  "protected_pixel_change": 0,
+  "holes": 0,
+  "videos_checked": 30,
+  "p95_render_seconds": {
+    "mona_lisa": {
+      "old": 0.5450491249968763,
+      "teeth": 1.2275110149988904,
+      "cheeks": 1.3569451000454138,
+      "directional": 1.3266921150003326
+    },
+    "van_gogh": {
+      "old": 0.5030906199826859,
+      "teeth": 1.2096901800250635,
+      "cheeks": 1.3493377599748784,
+      "directional": 1.3570223800255916
+    },
+    "rembrandt": {
+      "old": 0.5632184600108303,
+      "teeth": 1.241641740000341,
+      "cheeks": 1.369235520006623,
+      "directional": 1.3610168400104157
+    },
+    "young_woman": {
+      "old": 0.4989722700207494,
+      "teeth": 1.199726169987116,
+      "cheeks": 1.3200774299853946,
+      "directional": 1.3122818400035612
+    }
+  },
+  "archive": "C:\\Users\\Joshua Zhou\\Downloads\\face_3d_cheeks_review.zip",
+  "bytes": 34036568,
+  "sha256": "67ca54b296670bb09b457ef44ecbce2e82839896767fbe0ecfc0231ac8c11174",
+  "caveats": [
+    "Generic procedural teeth, not recovered dental identity",
+    "Video-guided cheek support inferred from lip/jaw tracks; not directly measured cheek skin",
+    "Training deferred; no independent timing-accuracy claim",
+    "Stronger directional effect is real but not a proven universal aesthetic improvement",
+    "Human visual review pending; no perfection claim"
+  ]
+}

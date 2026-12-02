@@ -1,0 +1,9 @@
+Seven-portrait review gallery
+
+33 tests passed. 1,191 rendered frames: all original geometry and mask gates pass. No holes; protected pixels unchanged before encoding. Chin displacement maxima 6.38-11.68px at 448x560. Render p95 below 0.54s in this batch (not a controlled benchmark).
+
+Four paintings use our pilot ridge predictor and in-training RAVDESS actors, not held-out evaluation. Three photographic portraits use original voice and video-guided visual motion, not audio-only inference. JFK side-jaw tracking produced 20 failed frames in gallery-001; opening-coupled jaw in gallery-002 fixes all, without changing gates. Historical failed run retained.
+
+Review archive: seven_portraits_review.zip; verified Downloads copy SHA256 5baf83b7dc2cb71bad5d145705731bbf330d61aba79ff01942a31a48636e05cc. Seven full MP4s, seven audio close-ups, WAVs, transcripts, source-vs-open images, contact sheets, three original video excerpts, provenance and credits.
+
+Static previews inspected: movement visible; synthesized cavities and smiling source teeth remain approximate. JFK maximum-opening chin has a noticeable contour deformation; human motion/anatomy review pending. No independent timing annotations; M2 accuracy gates not passed by this gallery.
