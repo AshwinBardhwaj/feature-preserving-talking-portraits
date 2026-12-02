@@ -1,0 +1,44 @@
+Brushstroke motion triptych, 2026-12-02
+
+Artifact: runs/brushstroke-triptych-002/brushstroke_triptych.mp4
+Poster: runs/brushstroke-triptych-002/triptych_poster.jpg
+Peak frame: runs/brushstroke-triptych-002/triptych_peak.png
+
+The three synchronized columns compare uniform ARAP, automatic structure-tensor
+weighting, and directional structure-tensor weighting on the same Van Gogh
+self-portrait, RAVDESS utterance, requested control sequence, teeth, anchors, and
+mean rigidity budget. Cyan vectors visualize source-paint stroke directions
+advected into each frame by optical flow. The close-up includes the mouth, cheek,
+and jaw. The video is 125 frames at 30 fps, with the source audio muxed once.
+
+Measured mean along-stroke strain RMS is 0.12473 for uniform, 0.12278 for
+automatic weighting (1.56% lower), and 0.11962 for directional weighting
+(4.10% lower). These are geometric proxies from one 4.17-second clip, not
+perceptual scores or evidence of a universal advantage. They explain why a
+matched still comparison can look subtle. The vectors are a visualization of
+detected source orientations, not hand-annotated strokes or proof of artistic
+intent.
+
+Long-duration diffusion comparison: do not claim superiority from duration
+alone. Hallo2 is an audio-driven diffusion portrait system explicitly designed
+for long sequences; its ICLR 2025 paper and project page report results lasting
+minutes and up to an hour. A defensible experiment should compare the same
+painting and the same 50.26-second Browning cylinder audio, then report
+source-appearance drift, structure-tensor direction error after accounting for
+the deformation, lip-sync error, frame failures, runtime, and memory. The local
+GPU is a GeForce RTX 2060 with 6 GB VRAM; the Hallo2 repository says its tested
+GPU is an A100 and specifies Linux/CUDA. No Hallo2 baseline was run here.
+
+Sources for planned Browning example:
+National Portrait Gallery, NPG 839, Robert Browning by Rudolf Lehmann,
+oil on canvas, 1884: https://www.npg.org.uk/collections/search/portrait/mw00861/Robert-Browning
+Portrait scan (Wikimedia Commons file record):
+https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Rudolph_Lehmann.jpg
+Audio, Robert Browning trying to recite his poem (1889 Edison Cylinder),
+Internet Archive item metadata marks the digitization Public Domain Mark 1.0:
+https://archive.org/details/RobertBrowningTryingToReciteHisPoem1889EdisonCylinder
+Audio transcript and description used as a listening aid (uncertain words marked
+inaudible):
+https://publicdomainreview.org/collection/robert-browning-attempting-to-recite-how-they-brought-the-good-news-from-ghent-to-aix-1889/
+Hallo2 project and requirements: https://github.com/fudan-generative-vision/hallo2
+Hallo2 ICLR 2025 paper: https://proceedings.iclr.cc/paper_files/paper/2025/file/e4be7e9867ef163563f4a5e90cec478f-Paper-Conference.pdf

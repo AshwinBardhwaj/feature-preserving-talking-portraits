@@ -1,0 +1,24 @@
+﻿Historical long-duration portrait demo - 2026-12-02
+
+Source identity
+Robert Browning is depicted in Rudolf Lehmann's 1884 oil-on-canvas portrait, National Portrait Gallery accession NPG 839. The official collection record identifies the medium, date, and sitter. The source image used here is a digital reproduction of that painting, not a photograph. Image and licensing details are listed in runs/browning_1889/SOURCES.txt; keep this locally distributed review material out of the public source repository unless image reuse terms are cleared.
+
+Audio
+The paired audio is the Internet Archive digitization titled "Robert Browning trying to recite his poem (1889 Edison Cylinder)." The item metadata labels the recording Public Domain Mark 1.0. The original MP3 is preserved. A listening copy is created with band limiting, FFmpeg afftdn noise reduction, and loudness normalization. This is restoration only; no generated or cloned voice is used. Wax-cylinder noise and crowd voices remain, and aggressive filtering can alter speech timbre.
+
+Animation pipeline
+A published listening transcript is split into the poem (0-15 s), Browning's apology (15-34 s), and the remaining crowd/applause section. Montreal Forced Aligner maps transcript phones to times, then project-authored phoneme-to-viseme controls drive image-derived anisotropic ARAP deformation, a fixed painting texture, and procedural teeth. Because the detector sees his moustache rather than his lips, mouth controls were annotated against the narrow painted vermilion lip slit. Unknown phonetic spans are held at rest. Alignment is provisional and needs listening plus visual review; machine timings are not ground truth, and the mustache makes lip motion intrinsically hard to inspect.
+
+Long-duration claim and limitations
+This artifact demonstrates a full approximately 50.26-second source recording with one continuous painting and audio track. It does not establish superiority over diffusion portrait animation. Hallo2 is a relevant audio-driven diffusion method designed for long sequences and its project/paper reports outputs up to an hour. A valid comparison needs the same source portrait, audio, duration, and output settings, plus measures for source appearance/brushstroke retention, speech synchronization, frame failures, runtime, and memory. The local RTX 2060 has 6 GB VRAM; Hallo2 reports testing on A100-class Linux/CUDA hardware, so no diffusion baseline was run in this environment.
+
+Triptych measurement
+The companion Van Gogh triptych uses the same 125-frame, 30 fps, 4.17-second RAVDESS utterance and requested mesh targets in each column. It overlays stroke directions advected by optical flow. Mean along-stroke strain RMS: uniform 0.12473, automatic structure-tensor weights 0.12278 (1.56% lower), directional weighting 0.11962 (4.10% lower). This is a geometric proxy from one clip, not a perceptual score or proof that a viewer sees greater artistic-intent retention. The side-by-side close-up and animated overlay are intended to make subtle differences easier to inspect.
+
+Sources
+National Portrait Gallery, NPG 839: https://www.npg.org.uk/collections/search/portrait/mw00861/Robert-Browning
+Wikimedia Commons scan record: https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Rudolph_Lehmann.jpg
+Internet Archive 1889 cylinder item: https://archive.org/details/RobertBrowningTryingToReciteHisPoem1889EdisonCylinder
+Public Domain Review transcript and context: https://publicdomainreview.org/collection/robert-browning-attempting-to-recite-how-they-brought-the-good-news-from-ghent-to-aix-1889/
+Hallo2 project: https://github.com/fudan-generative-vision/hallo2
+Hallo2 ICLR 2025 paper: https://proceedings.iclr.cc/paper_files/paper/2025/file/e4be7e9867ef163563f4a5e90cec478f-Paper-Conference.pdf

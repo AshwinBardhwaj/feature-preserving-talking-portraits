@@ -1,0 +1,32 @@
+{
+  "name": "Robert Browning on the Edison cylinder",
+  "duration_seconds": 50.2596,
+  "fps": 30,
+  "crop_xyxy": [760, 150, 1590, 1190],
+  "crop_size": [448, 560],
+  "mouth_annotation": {
+    "coordinate_space": "448x560 cropped NPG painting image",
+    "note": "MediaPipe landmark points fall on Browning's moustache; inner and outer lip controls were corrected to the narrow painted vermilion slit before rendering.",
+    "inner_upper": [[321, 335], [330, 332], [342, 329], [351, 328], [359, 329], [366, 331], [372, 333]],
+    "inner_lower": [[321, 336], [330, 335], [342, 336], [351, 336], [359, 335], [366, 334], [372, 333]],
+    "outer_upper": [[318, 335], [326, 331], [340, 326], [351, 324], [360, 326], [370, 330], [376, 334]],
+    "outer_lower": [[318, 337], [326, 340], [340, 341], [351, 341], [360, 339], [370, 337], [376, 335]]
+  },
+  "painting": {
+    "artist": "Rudolf Lehmann",
+    "title": "Robert Browning",
+    "medium": "oil on canvas",
+    "year": 1884,
+    "collection": "National Portrait Gallery, London",
+    "accession": "NPG 839",
+    "record": "https://www.npg.org.uk/collections/search/portrait/mw00861/Robert-Browning",
+    "digital_image": "https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Rudolph_Lehmann.jpg"
+  },
+  "audio": {
+    "title": "Robert Browning trying to recite his poem (1889 Edison Cylinder)",
+    "source": "https://archive.org/details/RobertBrowningTryingToReciteHisPoem1889EdisonCylinder",
+    "license": "Public Domain Mark 1.0 (Internet Archive item metadata)",
+    "transcript_source": "https://publicdomainreview.org/collection/robert-browning-attempting-to-recite-how-they-brought-the-good-news-from-ghent-to-aix-1889/",
+    "restoration": "Band limiting, FFmpeg afftdn and loudness normalization; no TTS, voice cloning or speech synthesis."
+  }
+}
