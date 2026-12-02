@@ -29,3 +29,14 @@ __pycache__/
 /IMPLEMENTATION_HANDOFF.txt
 /mfa-*.log
 /mfa-*-help.txt
+
+# Generated proposal exports and downloaded artwork
+/proposal_package/
+/proposal_revision/README.txt
+/proposal_revision/manifest.json
+/proposal_revision/artwork/
+/proposal_revision/figures/
+/proposal_revision/review/
+/proposal_revision/*.pdf
+/proposal_revision/*.docx
+/proposal_source/*.png
