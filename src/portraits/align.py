@@ -73,7 +73,7 @@ def speech_poses(controls):
     return poses,length,normal
 
 
-def generate_targets(intervals,controls,duration,fps=25):
+def generate_targets(intervals,controls,duration,fps=25,preserve_closures=True):
     poses,length,normal=speech_poses(controls)
     names=list(poses)
     sequence=[pose_for_phone(i["label"]) for i in intervals]
@@ -96,14 +96,15 @@ def generate_targets(intervals,controls,duration,fps=25):
                 weights[frame,names.index(sequence[boundary])]+=fraction
     closures=[]
     # Preserve at least one closed target for each bilabial, with quantization disclosed.
-    for index,(interval,name) in enumerate(zip(intervals,sequence)):
-        if name!="closed": continue
-        center=(interval["start"]+interval["end"])/2
-        frame=int(np.argmin(abs(timestamps-center)))
-        weights[frame]=0; weights[frame,names.index("closed")]=1
-        closures.append(dict(phone=interval["label"],phone_index=index,frame=frame,
-                             midpoint=center,frame_center=float(timestamps[frame]),
-                             quantization_error_seconds=float(timestamps[frame]-center)))
+    if preserve_closures:
+        for index,(interval,name) in enumerate(zip(intervals,sequence)):
+            if name!="closed": continue
+            center=(interval["start"]+interval["end"])/2
+            frame=int(np.argmin(abs(timestamps-center)))
+            weights[frame]=0; weights[frame,names.index("closed")]=1
+            closures.append(dict(phone=interval["label"],phone_index=index,frame=frame,
+                                 midpoint=center,frame_center=float(timestamps[frame]),
+                                 quantization_error_seconds=float(timestamps[frame]-center)))
     targets=np.einsum("fp,pcd->fcd",weights,np.array([poses[n] for n in names]))
     return dict(timestamps=timestamps,requested=targets,weights=weights,pose_names=np.array(names),phone_ids=phone_ids),closures
 

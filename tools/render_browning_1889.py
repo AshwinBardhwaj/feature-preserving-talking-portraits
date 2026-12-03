@@ -11,9 +11,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 import soundfile as sf
+from scipy.ndimage import gaussian_filter1d
 from PIL import Image, ImageDraw, ImageFont
 
-from portraits.align import generate_targets, read_textgrid, validate_intervals
+from portraits.align import generate_targets, read_textgrid, speech_poses, validate_intervals
 from portraits.arap import Solver
 from portraits.brushstroke import triangle_stiffness
 from portraits.composite import compressed_lip_contact, make_interior_patch, textured_interior
@@ -75,16 +76,58 @@ def main() -> None:
     p, t, c, anchors, stationary, _ = build_rig(image, landmarks, controls=controls)
     duration = sf.info(ROOT / "browning_restored.wav").duration
     phones, words = load_phones(args.alignment, duration)
-    generated, closures = generate_targets(phones, p[c[:32]], duration, fps=30)
-    mouth_targets = generated["requested"]
+    generated, _ = generate_targets(phones, p[c[:32]], duration, fps=30, preserve_closures=False)
+    raw_weights = generated["weights"].copy()
+    raw_mouth_targets = generated["requested"].copy()
+    # Noise-robust phone timing can still contain 10-30 ms intervals. Smooth
+    # viseme weights (not RGB frames) over 67 ms to remove one-frame pose flips.
+    pose_weights = gaussian_filter1d(raw_weights, sigma=2.0, axis=0, mode="nearest")
+    pose_weights = np.maximum(pose_weights, 0.)
+    pose_weights /= np.maximum(pose_weights.sum(axis=1, keepdims=True), 1e-12)
+    pose_table, _, _ = speech_poses(p[c[:32]])
+    pose_names = generated["pose_names"].tolist()
+    # Keep B/P/M articulations legible without the old one-frame hard snap:
+    # use a short closed plateau with cosine ramps on both sides.
+    closure_envelope = np.zeros(len(timestamps := generated["timestamps"]), dtype=float)
+    closed_index = pose_names.index("closed")
+    for phone in phones:
+        if phone["label"] not in {"B", "P", "M"}:
+            continue
+        hold = max(phone["end"] - phone["start"], 0.04)
+        ramp = 0.045
+        distance = np.abs(timestamps - (phone["start"] + phone["end"]) / 2)
+        outside_hold = distance - hold / 2
+        pulse = np.where(outside_hold <= 0, 0.8,
+                         np.where(outside_hold < ramp,
+                                  0.4 * (1 + np.cos(np.pi * np.maximum(outside_hold, 0) / ramp)), 0.))
+        closure_envelope = np.maximum(closure_envelope, pulse)
+    closed_weight = np.maximum(pose_weights[:, closed_index], closure_envelope)
+    other_weights = pose_weights.copy()
+    other_weights[:, closed_index] = 0.
+    other_sum = other_weights.sum(axis=1, keepdims=True)
+    pose_weights = other_weights * ((1. - closed_weight) / np.maximum(other_sum[:, 0], 1e-12))[:, None]
+    pose_weights[:, closed_index] = closed_weight
+    mouth_targets = np.einsum("fp,pcd->fcd", pose_weights,
+                              np.array([pose_table[name] for name in pose_names]))
+    generated["weights"] = pose_weights
+    generated["requested"] = mouth_targets
     jaw_motion = np.mean(mouth_targets[:, 15:17] - p[c[:32]][None, 15:17], axis=1)
     edge_profile = np.array([0.3, 0.8, 1.0, 1.0, 0.8, 0.3])
     edge_targets = p[c[32:]][None] + jaw_motion[:, None] * edge_profile[None, :, None]
     requested = np.concatenate([mouth_targets, edge_targets], axis=1)
     timestamps = generated["timestamps"]
     phone_ids = generated["phone_ids"]
-    phone_names = generated["pose_names"].tolist()
+    phone_names = pose_names
     phone_weights = generated["weights"]
+    def target_motion_stats(targets: np.ndarray) -> dict[str, float]:
+        track = targets[:, :32].reshape(len(targets), -1)
+        velocity = np.linalg.norm(np.diff(track, axis=0), axis=1)
+        acceleration = np.linalg.norm(np.diff(track, n=2, axis=0), axis=1)
+        return {"max_frame_displacement_px": float(velocity.max()),
+                "p95_frame_acceleration_px": float(np.percentile(acceleration, 95)),
+                "max_frame_acceleration_px": float(acceleration.max())}
+    motion_before = target_motion_stats(raw_mouth_targets)
+    motion_after = target_motion_stats(mouth_targets)
     if len(requested) != int(np.ceil(duration * 30 - 1e-9)):
         raise RuntimeError("Target sequence does not cover the restored audio duration")
 
@@ -167,7 +210,7 @@ def main() -> None:
             draw.text((10, 7), f"Robert Browning - 1889 cylinder - {timestamps[frame_index]:.2f}s", fill=(20, 24, 29))
             draw.text((475, 48), "Mouth crop (5x nearest-neighbor)", fill=(20, 24, 29))
             word = next((w["label"] for w in words if w["start"] <= timestamps[frame_index] < w["end"]), "")
-            draw.text((475, 415), f"Phone: {phones[int(phone_ids[frame_index])]['label'] or 'silence'}   Word: {word or '--'}", fill=(20, 24, 29))
+            draw.text((475, 415), f"Pose: {phone_names[int(np.argmax(phone_weights[frame_index]))]}   Word: {word or '--'}", fill=(20, 24, 29))
             draw.text((475, 446), "ARAP geometry/mask: " + ("PASS" if row["accepted"] else "CHECK"), fill=(20, 24, 29))
             draw.text((475, 478), "Phone timing is machine-aligned and needs human review.", fill=(20, 24, 29))
             draw.text((475, 510), "Cyan strokes are shown in the separate Van Gogh triptych.", fill=(20, 24, 29))
@@ -188,8 +231,9 @@ def main() -> None:
             draw.text((10, 7), f"Robert Browning - 1889 cylinder - {timestamps[frame_index]:.2f}s", fill=(20, 24, 29))
             draw.text((475, 48), "Mouth crop (5x nearest-neighbor)", fill=(20, 24, 29))
             phone = phones[int(phone_ids[frame_index])]["label"] or "silence"
+            pose = phone_names[int(np.argmax(phone_weights[frame_index]))]
             word = next((w["label"] for w in words if w["start"] <= timestamps[frame_index] < w["end"]), "")
-            draw.text((475, 415), f"Phone: {phone}   Word: {word or '--'}", fill=(20, 24, 29))
+            draw.text((475, 415), f"Pose: {pose}   Word: {word or '--'}", fill=(20, 24, 29))
             draw.text((475, 446), "ARAP geometry/mask: PASS (held rest pose)", fill=(20, 24, 29))
             draw.text((475, 478), "Phone timing is machine-aligned and needs human review.", fill=(20, 24, 29))
             draw.text((475, 510), "Crowd/applause tail; Browning held at rest.", fill=(20, 24, 29))
@@ -238,7 +282,9 @@ def main() -> None:
         "original_audio_sha256": digest(ROOT / "browning_original.mp3"),
         "restored_audio_sha256": digest(ROOT / "browning_restored.wav"),
         "mfa_transcript": "Public Domain Review listening transcript; the uncertain word was rendered as 'sensation produced'. Segment times: 0-15s poem, 15-34s apology, 34s-end silence/rest for Browning.",
-        "phoneme_mapping": "MFA English US ARPA phone labels mapped to project-authored viseme poses; 40 ms cosine transitions; no voice generation.",
+        "phoneme_mapping": "MFA English US ARPA phones aligned on denoised audio and mapped to project-authored visemes; 67 ms Gaussian smoothing, then B/P/M closures receive an 80% closed-pose envelope with a 40 ms minimum plateau and 45 ms cosine ramps. One-frame forced closures disabled; no voice generation.",
+        "target_motion_before_smoothing": motion_before,
+        "target_motion_after_smoothing": motion_after,
         "deformation": "Image-derived anisotropic ARAP, one static source texture, fixed exterior collar, procedural 3D dental scene fitted once to mouth controls.",
         "failed_frames": [r["frame"] for r in rows if not r["accepted"]],
         "mean_along_stroke_strain_rmse": float(np.mean([r["stroke_strain_rmse"] for r in rows])),
