@@ -222,7 +222,7 @@ def main() -> None:
         result = subprocess.run([str(ffmpeg), "-v", "error", "-nostdin", "-y", "-i", str(source),
                                  "-i", str((ROOT / "browning_restored.wav").resolve()),
                                  "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-crf", "19",
-                                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest",
+                                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                                  "-movflags", "+faststart", str(destination)], capture_output=True, text=True)
         if result.returncode:
             raise RuntimeError(result.stderr)
