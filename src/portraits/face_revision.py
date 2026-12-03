@@ -14,7 +14,7 @@ from .mesh import edge_matrices
 LABELS=['Previous teeth / fixed cheeks','3D teeth / fixed cheeks','3D teeth / moving cheeks','Moving cheeks / directional ARAP']
 
 
-def prepare(name,run_id='face-3d-001',stress=False,gain=30.):
+def prepare(name,run_id='face-3d-001',stress=False,gain=30.,cheek_limit=.055,anisotropy=.97):
     out=Path('runs')/run_id/name;out.mkdir(parents=True,exist_ok=False)
     root=Path('data/gallery/portraits_crop');source=np.asarray(Image.open(root/(name+'.png')).convert('RGB'))
     landmarks=np.load(root/(name+'_landmarks.npy'));controls=portrait_controls(name,landmarks)
@@ -23,14 +23,14 @@ def prepare(name,run_id='face-3d-001',stress=False,gain=30.):
     p,t,c,a,stationary,region=old
     targets,width,normal=targets_from_motion(y*(1.3 if stress else 1),p[c[:32]],p[c[32:]])
     cheeks=landmarks[CHEEK_IDS,:2];new=build_rig(source,landmarks,controls,cheeks)
-    tracks,track_meta=cheek_tracks(name,times)
+    tracks,track_meta=cheek_tracks(name,times,displacement_limit=cheek_limit)
     tangent=np.array([normal[1],-normal[0]]);basis=np.stack([tangent,normal],axis=1)
     extended=np.concatenate([targets,cheeks+tracks@basis.T*width*(1.3 if stress else 1)],axis=1)
     gates=json.loads(Path('runs/m1-vermeer-static-001/config.json').read_text())['gates'];summaries={}
-    for mode,rig,requested in [('old',old,targets),('cheeks',new,extended),('directional',new,extended)]:
+    for mode,rig,requested in [('old',old,targets),('cheeks',new,extended),('auto',new,extended),('directional',new,extended)]:
         p,t,c,a,stationary,region=rig;weights=None;metric=None
-        if mode=='directional':
-            weights,metric,field=triangle_stiffness(source,p,t,'anisotropic',gain=gain,anisotropy=.97)
+        if mode in ['auto','directional']:
+            weights,metric,field=triangle_stiffness(source,p,t,'anisotropic' if mode=='directional' else 'auto',gain=gain,anisotropy=anisotropy)
             area=np.linalg.det(edge_matrices(p,t))/2;weights/=np.average(weights[~stationary],weights=area[~stationary])
         solver=Solver(p,t,c,a,width,100,weights=weights,metrics=metric);previous=p.copy();poses=[];rows=[]
         for i,target in enumerate(requested):
@@ -43,7 +43,7 @@ def prepare(name,run_id='face-3d-001',stress=False,gain=30.):
         print(name,mode,summaries[mode],flush=True)
     Image.fromarray(source).save(out/'source.png')
     save_json(out/'setup.json',dict(name=name,width=width,normal=normal.tolist(),audio=str(audio),provenance=provenance,cheek_provenance=track_meta,
-        stress=stress,input_gain=1.3 if stress else 1,gain=gain,anisotropy=.97,frames=len(times),geometry=summaries))
+        stress=stress,input_gain=1.3 if stress else 1,gain=gain,anisotropy=anisotropy,cheek_limit=cheek_limit,frames=len(times),geometry=summaries))
 
 
 def composite(source,rig,pose,model,width,normal,old=False):
@@ -104,8 +104,8 @@ def render(name,run_id='face-3d-001'):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('stage',choices=['prepare','render']);parser.add_argument('names',nargs='+',choices=list(ART_CLIPS));parser.add_argument('--run-id',default='face-3d-001');parser.add_argument('--stress',action='store_true');parser.add_argument('--gain',type=float,default=30.)
+    parser=argparse.ArgumentParser();parser.add_argument('stage',choices=['prepare','render']);parser.add_argument('names',nargs='+',choices=list(ART_CLIPS));parser.add_argument('--run-id',default='face-3d-001');parser.add_argument('--stress',action='store_true');parser.add_argument('--gain',type=float,default=30.);parser.add_argument('--anisotropy',type=float,default=.97);parser.add_argument('--cheek-limit',type=float,default=.055)
     args=parser.parse_args()
     for name in args.names:
-        if args.stage=='prepare':prepare(name,args.run_id,args.stress,args.gain)
+        if args.stage=='prepare':prepare(name,args.run_id,args.stress,args.gain,args.cheek_limit,args.anisotropy)
         else:render(name,args.run_id)

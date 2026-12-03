@@ -14,7 +14,7 @@ from .video_motion import STABLE
 CHEEK_IDS=[50,101,205,280,330,425]
 
 
-def cheek_tracks(name,times):
+def cheek_tracks(name,times,displacement_limit=.055):
     path=Path('data/motion/ravdess/prepared')/(ART_CLIPS[name]+'.npz')
     data=np.load(path);p=data['image_points'];tt=data['timestamps']
     if not np.isfinite(p).all():raise ValueError('Invalid facial tracks')
@@ -34,8 +34,10 @@ def cheek_tracks(name,times):
     left=.5*delta[:,4]+.5*delta[:,48];right=.5*delta[:,12]+.5*delta[:,54]
     tracks=np.stack([left*.25,left*.55,left*.85,right*.25,right*.55,right*.85],axis=1)
     tracks=gaussian_filter1d(tracks,.065/np.median(np.diff(tt)),axis=0,mode='nearest')
-    norm=np.linalg.norm(tracks,axis=-1,keepdims=True);limit=.055
+    if not np.isfinite(displacement_limit) or displacement_limit<=0:
+        raise ValueError('Cheek displacement limit must be positive')
+    norm=np.linalg.norm(tracks,axis=-1,keepdims=True);limit=float(displacement_limit)
     tracks*=limit*np.tanh(norm/limit)/np.maximum(norm,1e-12)
     sampled=np.column_stack([np.interp(times,tt,column) for column in tracks.reshape(len(tt),-1).T]).reshape(-1,6,2)
     return sampled,dict(source=str(path),method='stable-face-aligned OpenFace jaw/corner blend; inferred cheek support, not directly measured cheek skin',
-        smoothing_ms=65,displacement_limit_mouth_width=.055,timing='existing corpus timestamps; independent AV offset not measured for these actors')
+        smoothing_ms=65,displacement_limit_mouth_width=limit,timing='existing corpus timestamps; independent AV offset not measured for these actors')

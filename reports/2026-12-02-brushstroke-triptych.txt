@@ -1,44 +1,21 @@
-Brushstroke motion triptych, 2026-12-02
+﻿Brushstroke preservation comparison with expanded cheek support, 2026-12-02
 
-Artifact: runs/brushstroke-triptych-002/brushstroke_triptych.mp4
-Poster: runs/brushstroke-triptych-002/triptych_poster.jpg
-Peak frame: runs/brushstroke-triptych-002/triptych_peak.png
+Artifact
+runs/brushstroke-triptych-007/brushstroke_triptych.mp4
+Poster: runs/brushstroke-triptych-007/triptych_poster.jpg
+Peak frame: runs/brushstroke-triptych-007/triptych_peak.png
+Metrics: runs/brushstroke-triptych-007/metrics.json
 
-The three synchronized columns compare uniform ARAP, automatic structure-tensor
-weighting, and directional structure-tensor weighting on the same Van Gogh
-self-portrait, RAVDESS utterance, requested control sequence, teeth, anchors, and
-mean rigidity budget. Cyan vectors visualize source-paint stroke directions
-advected into each frame by optical flow. The close-up includes the mouth, cheek,
-and jaw. The video is 125 frames at 30 fps, with the source audio muxed once.
+The synchronized 125-frame, 30 fps, 4.17-second triptych compares uniform ARAP, automatic structure-tensor weighting, and directional weighting. All arms use the same Van Gogh portrait, RAVDESS audio, mouth targets, expanded cheek mesh and support targets, teeth, anchors, and equal area-weighted rigidity budget. Cyan arrows display detected source-paint directions advected through each frame.
 
-Measured mean along-stroke strain RMS is 0.12473 for uniform, 0.12278 for
-automatic weighting (1.56% lower), and 0.11962 for directional weighting
-(4.10% lower). These are geometric proxies from one 4.17-second clip, not
-perceptual scores or evidence of a universal advantage. They explain why a
-matched still comparison can look subtle. The vectors are a visualization of
-detected source orientations, not hand-annotated strokes or proof of artistic
-intent.
+The motion support expands into six lower-cheek sites. The video-guided support signal is smoothly capped at 0.09 mouth widths (4.72 px maximum in this clip), up from the earlier 0.055 cap (3.39 px). This is an amplified inference from aligned jaw/corner landmarks, not a measurement of cheek skin. The outer face boundary, collar, and background remain anchored. All geometry frames passed the existing checks.
 
-Long-duration diffusion comparison: do not claim superiority from duration
-alone. Hallo2 is an audio-driven diffusion portrait system explicitly designed
-for long sequences; its ICLR 2025 paper and project page report results lasting
-minutes and up to an hour. A defensible experiment should compare the same
-painting and the same 50.26-second Browning cylinder audio, then report
-source-appearance drift, structure-tensor direction error after accounting for
-the deformation, lip-sync error, frame failures, runtime, and memory. The local
-GPU is a GeForce RTX 2060 with 6 GB VRAM; the Hallo2 repository says its tested
-GPU is an A100 and specifies Linux/CUDA. No Hallo2 baseline was run here.
+Area/confidence-weighted mean along-stroke strain RMS:
+- Uniform: 0.09209
+- Automatic: 0.09083, 1.37% lower than uniform
+- Directional: 0.08784, 4.62% lower than uniform
 
-Sources for planned Browning example:
-National Portrait Gallery, NPG 839, Robert Browning by Rudolf Lehmann,
-oil on canvas, 1884: https://www.npg.org.uk/collections/search/portrait/mw00861/Robert-Browning
-Portrait scan (Wikimedia Commons file record):
-https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Rudolph_Lehmann.jpg
-Audio, Robert Browning trying to recite his poem (1889 Edison Cylinder),
-Internet Archive item metadata marks the digitization Public Domain Mark 1.0:
-https://archive.org/details/RobertBrowningTryingToReciteHisPoem1889EdisonCylinder
-Audio transcript and description used as a listening aid (uncertain words marked
-inaudible):
-https://publicdomainreview.org/collection/robert-browning-attempting-to-recite-how-they-brought-the-good-news-from-ghent-to-aix-1889/
-Hallo2 project and requirements: https://github.com/fudan-generative-vision/hallo2
-Hallo2 ICLR 2025 paper: https://proceedings.iclr.cc/paper_files/paper/2025/file/e4be7e9867ef163563f4a5e90cec478f-Paper-Conference.pdf
+The earlier tight-support triptych reported a 4.10% directional reduction. This expanded-support version reports 4.62%, a 0.52 percentage-point increase. However, the update also increases directional anisotropy from 0.80 to 0.97, so this is not a controlled causal claim that cheek motion alone improves the percentage. The expanded uniform arm's 0.09209 strain is lower than the earlier tight-support uniform arm's 0.12473; mesh support, data weights, and active region differ, so interpret that cross-run difference cautiously. The strain value is a geometric proxy, not a human perception score or proof of artistic-intent retention. The three rendered images remain similar at normal scale; the overlay and measured panel make subtle changes easier to inspect without amplifying pixels.
+
+Sources and limitations
+The RAVDESS actors overlap the pilot training split; this is a demonstration, not a held-out identity test. Cheek tracks are inferred support, and independent audio/video offsets have not been measured. This does not compare against diffusion models.

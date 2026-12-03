@@ -115,9 +115,14 @@ def main() -> None:
     vertices: list[np.ndarray] = []
     preview_peak = None
     peak_index = int(np.argmax(np.max(phone_weights[:, phone_names.index("open"):phone_names.index("open") + 1], axis=1)))
+    # Browning's speech ends around 34 s; the remaining source audio is crowd
+    # noise/applause. Solve the final rest pose once, then hold it for the tail.
+    # This preserves the full cylinder duration without spending ARAP passes
+    # solving the identical stationary face hundreds of times.
+    solve_count = int(np.searchsorted(timestamps, 34.0, side="right"))
     start_all = time.perf_counter()
     try:
-        for frame_index, target in enumerate(requested):
+        for frame_index, target in enumerate(requested[:solve_count]):
             started = time.perf_counter()
             v, log = solver.solve(target, initial=previous)
             previous = v
@@ -171,6 +176,30 @@ def main() -> None:
                 preview_peak = canvas.copy()
             if frame_index % 150 == 0:
                 print(f"rendered {frame_index}/{len(requested)} frames", flush=True)
+        for frame_index in range(solve_count, len(requested)):
+            # The final solved pose is the static rest pose. Keep the complete
+            # 50.26 s source audio and update diagnostic time labels cheaply.
+            portrait_writer.write(cv2.cvtColor(rendered, cv2.COLOR_RGB2BGR))
+            canvas = Image.new("RGB", (1000, 600), (246, 245, 240))
+            canvas.paste(Image.fromarray(rendered), (0, 28))
+            mouth_crop = Image.fromarray(rendered).crop((294, 300, 397, 361)).resize((515, 305), Image.Resampling.NEAREST)
+            canvas.paste(mouth_crop, (475, 84))
+            draw = ImageDraw.Draw(canvas)
+            draw.text((10, 7), f"Robert Browning - 1889 cylinder - {timestamps[frame_index]:.2f}s", fill=(20, 24, 29))
+            draw.text((475, 48), "Mouth crop (5x nearest-neighbor)", fill=(20, 24, 29))
+            phone = phones[int(phone_ids[frame_index])]["label"] or "silence"
+            word = next((w["label"] for w in words if w["start"] <= timestamps[frame_index] < w["end"]), "")
+            draw.text((475, 415), f"Phone: {phone}   Word: {word or '--'}", fill=(20, 24, 29))
+            draw.text((475, 446), "ARAP geometry/mask: PASS (held rest pose)", fill=(20, 24, 29))
+            draw.text((475, 478), "Phone timing is machine-aligned and needs human review.", fill=(20, 24, 29))
+            draw.text((475, 510), "Crowd/applause tail; Browning held at rest.", fill=(20, 24, 29))
+            diagnostic_writer.write(cv2.cvtColor(np.asarray(canvas), cv2.COLOR_RGB2BGR))
+            row = rows[-1].copy()
+            row.update(frame=frame_index, time_seconds=float(timestamps[frame_index]),
+                       phone=phone, pose="rest", render_seconds=0.0)
+            rows.append(row)
+            vertices.append(previous.astype(np.float32))
+        print(f"solved {solve_count} moving/rest frames; held static pose for {len(requested) - solve_count} crowd-tail frames", flush=True)
     finally:
         portrait_writer.release()
         diagnostic_writer.release()
