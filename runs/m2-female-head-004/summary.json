@@ -1,0 +1,28 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "frames": 164,
+  "fps": 25,
+  "duration_seconds": 6.53,
+  "audio_sha256": "e81ecc8056a4fb6978e501a01dac21d751cb5796f3199e9bcddf87b92618ccbd",
+  "input_speech_run": "runs\\m2-female-smooth-001",
+  "head_pose_range_degrees": [
+    -2.518783187564293,
+    2.519025253906825
+  ],
+  "max_eye_head_attachment_error": 0.14750054924481457,
+  "min_eye_triangle_determinant": 0.9173607607843375,
+  "min_mesh_determinant": 0.16632617194439636,
+  "foldovers": 0,
+  "max_head_collar_strain": 0.3069947381089869,
+  "head_pose_pattern": "smooth oscillation, approximately -2.6 to +2.6 degrees; no monotonic sweep",
+  "brushstroke_aware_arap": {
+    "mode": "directional",
+    "gain": 4.0,
+    "anisotropy": 0.97,
+    "direction_source": "Vermeer source-image structure tensor"
+  },
+  "max_eye_gaze_pixels": 0.45,
+  "blink_max": 0.3,
+  "lighting": "disabled",
+  "interpretation": "Mesh-only speech plus image-plane head pose; eye gaze is reduced to limit deformation."
+}

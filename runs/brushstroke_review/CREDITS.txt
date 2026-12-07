@@ -1,0 +1,15 @@
+Mona Lisa: Leonardo da Vinci; Louvre reproduction; public domain
+https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg
+
+Van Gogh - Self-Portrait: Vincent van Gogh; National Gallery of Art, 1998.74.5; public domain
+https://www.nga.gov/artworks/106382-self-portrait
+
+Rembrandt - Self-Portrait: Rembrandt; National Gallery of Art; CC0
+https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn,_Self-Portrait,_1659,_NGA_79.jpg
+
+Vermeer - Study of a Young Woman: Johannes Vermeer; Metropolitan Museum of Art; CC0
+https://commons.wikimedia.org/wiki/File:Study_of_a_Young_Woman_MET_DP353256.jpg
+
+Images cropped, resized and deformed; procedural mouth interiors. Audio: Livingstone & Russo, RAVDESS (2018), https://zenodo.org/records/1188976
+RAVDESS adaptations: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+Motion annotation dataset: Swanson, Livingstone & Russo (2019), https://zenodo.org/records/3255102

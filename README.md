@@ -224,3 +224,39 @@ continuously. The target schedules are compared at equal 60 Hz in
 diagnostics, not evidence of anatomical naturalness or timing accuracy.
 Raw MFA output and prior videos remain preserved. Visual review is still needed
 because smoothing intentionally spreads pose influence across acoustic boundaries.
+
+## ARAP-conditioned appearance residual pilot
+
+`portraits.hybrid_appearance` is a small feasibility experiment for adding an
+appearance stage after the existing ARAP mesh warp. It maps bounded 2-D mesh
+log-area strain to a low-amplitude luminance residual, diffuses that scalar
+residual spatially for four steps, and autoregressively smooths the residual
+between frames. It never feeds rendered pixels back into the next frame, so
+the geometry and painterly texture remain those of the existing mesh render.
+This is a hand-built diffusion-style denoising operation, not a learned
+diffusion model or a lighting estimator.
+
+```powershell
+.\.venv-animation\Scripts\python.exe -m portraits.hybrid_appearance --output runs/hybrid-appearance-replay
+```
+
+The first pilot processes all 392 frames of `m2-female-smooth-001`. Its
+side-by-side review sheet and measurements are in
+`runs/hybrid-appearance-001`; the short result is recorded in
+`reports/2026-12-02-hybrid-appearance-pilot.md`. Eye, nose, and pearl annotation
+polygons are protected from the appearance pass. The speech rig still drives
+mouth/jaw/cheek controls only. The available painted portrait has no aligned
+head/eye motion targets or reviewed head boundary, so this pilot does not add
+head turns or eye animation; doing so would need reviewed controls and a
+boundary-aware ARAP stress test to avoid stretching the head silhouette.
+
+## Presentation figures and comparison artifacts
+
+The brushstroke review under `runs/brushstroke_review/` includes stroke
+direction/confidence maps, peak-frame comparisons, short clips, and metrics for
+Mona Lisa, Rembrandt, Van Gogh, and Young Woman. The Vermeer vector-overlay
+triptych and per-frame measurements are in `runs/feature_preserving_review/triptych/`.
+Its current baseline is SadTalker; optical-flow strain is a geometric proxy
+and should not be described as a diffusion-model result. The ComfyUI EchoMimic
+V1 low-VRAM smoke run is in `runs/echomimic-comfyui-v1/`; its four-step face
+quality is poor, so it is not a presentation-quality comparison.

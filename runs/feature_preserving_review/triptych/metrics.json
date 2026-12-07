@@ -1,0 +1,47 @@
+{
+  "frame_count": 163,
+  "fps": 25,
+  "duration_seconds": 6.52,
+  "audio_duration_seconds": 6.53,
+  "source": "runs\\hallo2-comparison-input-001\\portrait.png",
+  "mesh_video": "runs\\m2-female-head-004\\vermeer_speech_head.mp4",
+  "sadtalker_video": "runs\\sadtalker-vermeer\\2026_12_02_20.27.11.mp4",
+  "stroke_pixels": {
+    "head": 89762,
+    "turban": 25855
+  },
+  "stroke_vector_samples": 30,
+  "metric": "Mean across frames of confidence-squared weighted RMS(||J*t||-1), where t is the source structure-tensor tangent and J is the dense optical-flow Jacobian. Regions: whole-head ellipse and eroded, manually defined blue-turban polygon.",
+  "mesh_directional_arap": {
+    "mean_along_stroke_strain_rms": {
+      "head": 0.05924849749251378,
+      "turban": 0.03760775499777194
+    },
+    "peak_frame_strain_rms": {
+      "head": 0.09862706065177917,
+      "turban": 0.0438838005065918
+    },
+    "head_pose_range_degrees": [
+      -2.519,
+      2.519
+    ],
+    "anisotropy": 0.97,
+    "gain": 4.0
+  },
+  "sadtalker": {
+    "mean_along_stroke_strain_rms": {
+      "head": 0.0670948726085066,
+      "turban": 0.05230199639325493
+    },
+    "peak_frame_strain_rms": {
+      "head": 0.09426279366016388,
+      "turban": 0.0641607791185379
+    }
+  },
+  "sadtalker_relative_to_mesh_percent": {
+    "head": 13.243163030394545,
+    "turban": 39.072370569191236
+  },
+  "caveat": "Optical-flow strain is a geometric proxy and can respond to synthesis, shading, and texture changes; it is not a perceptual score or ground-truth brushstroke correspondence.",
+  "video": "runs\\feature_preserving_review\\triptych\\brushstroke_triptych_sadtalker.mp4"
+}

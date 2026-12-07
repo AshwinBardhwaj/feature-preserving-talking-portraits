@@ -1,0 +1,27 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "frames": 392,
+  "source_run": "runs\\m1-vermeer-static-001",
+  "mesh_run": "runs\\articulation-review-001",
+  "motion_run": "runs\\m2-female-smooth-001",
+  "method": "2-D ARAP log-area residual; four spatial heat-diffusion steps; autoregressive residual state; multiplicative low-amplitude shading",
+  "learned_diffusion_model": false,
+  "geometry_source": "existing ARAP vertices; no geometry changes in appearance stage",
+  "autoregressive_state": "illumination residual only; rendered pixels are never fed back",
+  "residual_strength": 0.45,
+  "temporal_retention": 0.72,
+  "spatial_diffusion_steps": 4,
+  "protected_feature_masks": [
+    "left_eye",
+    "right_eye",
+    "nose_bridge",
+    "pearl"
+  ],
+  "protected_feature_max_delta": 0,
+  "mean_abs_pixel_delta": 0.03992860834251426,
+  "max_abs_pixel_delta": 13,
+  "changed_pixel_fraction": 0.017324030958370647,
+  "wall_seconds": 22.170281200000318,
+  "limitation": "Mesh is 2-D and current speech rig drives mouth/jaw/cheek controls only. This tests texture-safe residual lighting, not full-head/eye motion, learned diffusion, or Hallo2 quality.",
+  "visual_review": "PENDING; inspect comparison_contact_sheet.png"
+}

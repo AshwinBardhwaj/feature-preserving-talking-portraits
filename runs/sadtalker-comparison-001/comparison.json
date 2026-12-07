@@ -1,0 +1,12 @@
+{
+  "timestamp_seconds": 3.0,
+  "source": "runs\\hallo2-comparison-input-001\\portrait.png",
+  "mesh_video": "runs\\m2-female-head-002\\vermeer_speech_head.mp4",
+  "model_video": "runs\\sadtalker-vermeer\\2026_12_02_20.27.11.mp4",
+  "audio": "runs\\hallo2-comparison-input-001\\driving_audio.wav",
+  "triptych_video": "runs\\sadtalker-comparison-001\\brushstroke_triptych_sadtalker.mp4",
+  "triptych_video_frames": 163,
+  "triptych_video_fps": 25,
+  "model_label": "SadTalker",
+  "interpretation": "Matched-time visual comparison only; inspect outputs before making texture or fidelity claims."
+}

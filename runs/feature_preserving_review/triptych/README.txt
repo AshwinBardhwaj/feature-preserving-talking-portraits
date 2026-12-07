@@ -1,0 +1,3 @@
+Matched Vermeer brushstroke comparison. The three video panels show source stroke directions, brushstroke-aware ARAP mesh animation, and SadTalker animation. The mesh uses source-image structure-tensor directions with gain 4 and anisotropy 0.97. Its head roll reverses smoothly within approximately +/-2.52 degrees. Both animated clips use the same source crop and audio.
+
+Blue-turban mean along-stroke RMS: mesh 0.037608; SadTalker 0.052302; SadTalker relative to mesh +39.07%. Whole-head values: mesh 0.059248; SadTalker 0.067095. This is an optical-flow geometric proxy; synthesized texture changes also affect it. See metrics.json and per_frame_strain.csv.
