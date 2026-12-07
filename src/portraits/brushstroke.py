@@ -26,9 +26,34 @@ def structure_field(image,derivative_sigma=.8,integration_sigma=2.2):
                 direction=vectors[...,0],strength_scale=scale)
 
 
+def stroke_units(image,field=None,seed_window=7,smooth_sigma=1.):
+    """Segment the painting into stroke-like units by watershed.
+
+    Seeds are local minima of gradient energy within ``seed_window`` pixels
+    (stroke interiors), so units are roughly that size; the flood runs on
+    the lightly blurred painting, so unit borders settle on colour edges between
+    strokes. Returns an int label image (>=1) and the 8-connected border mask.
+    Units are image regions bounded by paint edges. They approximate strokes or
+    stroke clusters; they are not a recovered painting order or true strokes.
+    """
+    field=structure_field(image) if field is None else field
+    strength=cv2.GaussianBlur(field['strength'],(0,0),smooth_sigma)
+    window=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(seed_window,seed_window))
+    seeds=(strength<=cv2.erode(strength,window)).astype(np.uint8)
+    count,markers=cv2.connectedComponents(seeds,connectivity=8)
+    if markers.max()<2:raise ValueError('Too few stroke seeds')
+    blurred=cv2.GaussianBlur(np.ascontiguousarray(image[...,::-1]),(0,0),1.)
+    labels=cv2.watershed(blurred,markers.astype(np.int32))
+    border=labels<=0
+    # Give border pixels the label of the nearest unit so every pixel has one.
+    _,nearest=cv2.distanceTransformWithLabels(border.astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL)
+    lookup=np.zeros(nearest.max()+1,np.int32);lookup[nearest[~border]]=labels[~border]
+    return lookup[nearest],border
+
+
 def triangle_stiffness(image,points,triangles,mode='auto',manual=None,gain=4.,anisotropy=.8,override=None):
     if not np.isfinite(gain) or gain<0 or not 0<=anisotropy<1:raise ValueError('Invalid stiffness parameters')
-    if mode not in ['uniform','manual','auto','anisotropic','override']:raise ValueError('Unknown stiffness mode')
+    if mode not in ['uniform','manual','auto','anisotropic','override','stroke_units']:raise ValueError('Unknown stiffness mode')
     field=structure_field(image)
     # Four barycentric quadrature samples, rather than potentially cancelling
     # directional-vector averaging. Eigendecompose the averaged tensor.
@@ -59,12 +84,33 @@ def triangle_stiffness(image,points,triangles,mode='auto',manual=None,gain=4.,an
             alpha=cv2.remap(mask[...,1],x,y,cv2.INTER_LINEAR).mean(1)
             score=score*(1-alpha)+values*alpha
     scalar=np.ones(len(q)) if mode=='uniform' else 1+gain*score
+    extra={}
+    if mode=='stroke_units':
+        # Stroke-unit rigidity: a triangle whose corners and centre lie in one
+        # unit is stroke interior and is stiffened by that unit's texture
+        # confidence. Triangles that straddle a unit border are seams and keep
+        # the base stiffness, so deformation is routed between strokes.
+        labels,border=stroke_units(image,field)
+        h,w=labels.shape
+        probes=np.concatenate([q,q.mean(1,keepdims=True)],axis=1)
+        px=np.clip(np.round(probes[...,0]).astype(int),0,w-1);py=np.clip(np.round(probes[...,1]).astype(int),0,h-1)
+        unit=labels[py,px];interior=(unit==unit[:,:1]).all(1)
+        # Unit confidence: 75th percentile of pixel confidence inside the unit.
+        order=np.argsort(labels.ravel(),kind='stable');sorted_labels=labels.ravel()[order];values=field['confidence'].ravel()[order]
+        starts=np.flatnonzero(np.r_[True,sorted_labels[1:]!=sorted_labels[:-1]]);ends=np.r_[starts[1:],len(order)]
+        unit_confidence=np.zeros(labels.max()+1)
+        for a,b in zip(starts,ends):unit_confidence[sorted_labels[a]]=np.percentile(values[a:b],75)
+        score=np.where(interior,unit_confidence[unit[:,-1]],0.)
+        scale=max(float(np.percentile(score[interior],90)) if interior.any() else 0.,1e-9)
+        score=np.clip(score/scale,0,1)
+        scalar=1+gain*score
+        extra=dict(unit_labels=labels,unit_border=border,interior=interior,triangle_unit=unit[:,-1])
     metric=np.broadcast_to(np.eye(2),(len(q),2,2)).copy()
-    if mode=='anisotropic':
+    if mode in ['anisotropic','stroke_units']:
         outer=direction[:,:,None]*direction[:,None,:]
         # Equal trace to automatic isotropic weighting: isolate directionality.
         # Painting a stiffness override must not invent a stroke direction in
         # a textureless region. Direction confidence remains image-derived.
         ratio=anisotropy*directional_confidence
         metric=(1-ratio)[:,None,None]*metric+2*ratio[:,None,None]*outer
-    return scalar,metric,dict(field=field,score=score,direction=direction,coherence=coherence)
+    return scalar,metric,dict(field=field,score=score,direction=direction,coherence=coherence,**extra)

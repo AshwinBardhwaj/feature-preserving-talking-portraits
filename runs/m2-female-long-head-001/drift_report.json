@@ -1,0 +1,121 @@
+{
+  "run": "runs\\m2-female-long-head-001",
+  "frames": 1904,
+  "fps": 30,
+  "duration_seconds": 63.435,
+  "region": "blue-turban polygon of the comparison triptych, textured triangles inside the moving head",
+  "triangles_scored": 337,
+  "correspondence": "exact mesh vertices; no optical flow",
+  "rigid_rotation_range_degrees": [
+    -2.559962997489383,
+    2.592527569002679
+  ],
+  "foldovers": 0,
+  "min_determinant": 0.16632417300595234,
+  "max_boundary_strain": 0.4377397702973052,
+  "non_converged_frames": 0,
+  "first_frame_solver_status": "converged",
+  "max_anchor_displacement_px": 5.684341886080802e-14,
+  "overall": {
+    "tangential_stretch": {
+      "p95_mean": 0.0013484358154502948,
+      "p95_max": 0.0022251279081072282,
+      "median_mean": 0.00047688097693644635
+    },
+    "shear_deg": {
+      "p95_mean": 0.16073764022489864,
+      "p95_max": 0.23780706423966838,
+      "median_mean": 0.07445989021740863
+    },
+    "angle_change_deg": {
+      "p95_mean": 0.10000423230478266,
+      "p95_max": 0.16985464796907468,
+      "median_mean": 0.03960679286587432
+    }
+  },
+  "windows": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "frames": 300,
+      "tangential_stretch_p95_mean": 0.001346265127743408,
+      "shear_deg_p95_mean": 0.1553056670109011,
+      "angle_change_deg_p95_mean": 0.10160759195453897,
+      "tangential_stretch_p95_max": 0.0022246596000080167,
+      "shear_deg_p95_max": 0.22942929284388802,
+      "angle_change_deg_p95_max": 0.1498010780268319
+    },
+    {
+      "start": 10.0,
+      "end": 20.0,
+      "frames": 300,
+      "tangential_stretch_p95_mean": 0.0013661092483207512,
+      "shear_deg_p95_mean": 0.15762481411368284,
+      "angle_change_deg_p95_mean": 0.10223861604911363,
+      "tangential_stretch_p95_max": 0.0022249418835649532,
+      "shear_deg_p95_max": 0.2294364289021559,
+      "angle_change_deg_p95_max": 0.16208647285408814
+    },
+    {
+      "start": 20.0,
+      "end": 30.0,
+      "frames": 300,
+      "tangential_stretch_p95_mean": 0.0012941696207805586,
+      "shear_deg_p95_mean": 0.16343940127127873,
+      "angle_change_deg_p95_mean": 0.1058607094004667,
+      "tangential_stretch_p95_max": 0.002224586329247795,
+      "shear_deg_p95_max": 0.2356423361827289,
+      "angle_change_deg_p95_max": 0.16657698596246528
+    },
+    {
+      "start": 30.0,
+      "end": 40.0,
+      "frames": 300,
+      "tangential_stretch_p95_mean": 0.001386515758116411,
+      "shear_deg_p95_mean": 0.1652031047412466,
+      "angle_change_deg_p95_mean": 0.09538541698170325,
+      "tangential_stretch_p95_max": 0.002224783033834634,
+      "shear_deg_p95_max": 0.23450571648252697,
+      "angle_change_deg_p95_max": 0.164317083875461
+    },
+    {
+      "start": 40.0,
+      "end": 50.0,
+      "frames": 300,
+      "tangential_stretch_p95_mean": 0.0013548410449626283,
+      "shear_deg_p95_mean": 0.1571823101607839,
+      "angle_change_deg_p95_mean": 0.09531550992866868,
+      "tangential_stretch_p95_max": 0.0022251279081072282,
+      "shear_deg_p95_max": 0.23163448659229002,
+      "angle_change_deg_p95_max": 0.13731455322299038
+    },
+    {
+      "start": 50.0,
+      "end": 60.0,
+      "frames": 300,
+      "tangential_stretch_p95_mean": 0.0013575802602852312,
+      "shear_deg_p95_mean": 0.16417114466614754,
+      "angle_change_deg_p95_mean": 0.10009914393369246,
+      "tangential_stretch_p95_max": 0.0022248072972083123,
+      "shear_deg_p95_max": 0.23454993080270262,
+      "angle_change_deg_p95_max": 0.16641098612719255
+    },
+    {
+      "start": 60.0,
+      "end": 63.45,
+      "frames": 104,
+      "tangential_stretch_p95_mean": 0.0013055526399487062,
+      "shear_deg_p95_mean": 0.1650628307595656,
+      "angle_change_deg_p95_mean": 0.09861501763318323,
+      "tangential_stretch_p95_max": 0.0016674461022648372,
+      "shear_deg_p95_max": 0.23780706423966838,
+      "angle_change_deg_p95_max": 0.16985464796907468
+    }
+  ],
+  "linear_trend_per_minute": {
+    "tangential_stretch": 2.570057277694421e-06,
+    "shear_deg": 0.007483655970881701,
+    "angle_change_deg": -0.006508325290598841
+  },
+  "interpretation": "Geometric proxies from the mesh deformation. They show whether stroke distortion stays bounded over the clip; they are not perceptual scores and say nothing yet about any diffusion model."
+}

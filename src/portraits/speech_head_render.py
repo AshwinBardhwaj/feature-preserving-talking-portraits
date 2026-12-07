@@ -41,7 +41,8 @@ def run(output, motion_run=Path("runs/m2-female-smooth-001"),
         mesh_run=Path("runs/articulation-review-001"),
         source_run=Path("runs/m1-vermeer-static-001"),
         audio=Path("data/audio/female_clip/corpus/clip02.wav"), fps=25,
-        brushstroke_gain=4., brushstroke_anisotropy=.97):
+        brushstroke_gain=4., brushstroke_anisotropy=.97,
+        head_period_seconds=None, blink_period_seconds=None):
     output, motion_run, mesh_run, source_run, audio = map(Path, (output, motion_run, mesh_run, source_run, audio))
     output.mkdir(parents=True, exist_ok=False)
     meshfile = np.load(mesh_run/"mesh.npz")
@@ -76,19 +77,23 @@ def run(output, motion_run=Path("runs/m2-female-smooth-001"),
     close_weights = np.interp(times, source_times, source_targets["weights"][:,closed_id])
     writer = cv2.VideoWriter(str(output/"portrait_silent.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), fps, (434,512))
     if not writer.isOpened(): raise RuntimeError("Video writer unavailable")
+    # Defaults keep the original one-cycle-per-clip pose. For long clips a
+    # fixed period repeats the same bounded cue instead of slowing it down.
+    head_period = duration if head_period_seconds is None else float(head_period_seconds)
+    blink_centers = (2.,4.8) if blink_period_seconds is None else tuple(np.arange(2., duration, float(blink_period_seconds)))
     previous = points.copy(); rows=[]; saved_vertices=[]; started=time.perf_counter()
     # Use a mild, back-and-forth pose cue instead of a one-way full-range sweep.
     # The two harmonics keep the head moving through the clip while limiting
     # roll to roughly 2.6 degrees; gaze remains an independent control below.
     for i, (timestamp, speech_frame) in enumerate(zip(times, interpolated)):
-        phase = 2*np.pi*timestamp/duration
+        phase = 2*np.pi*timestamp/head_period
         angle = 2.4*np.sin(phase) + .4*np.sin(2*phase)
-        dx = 1.5*np.sin(2*np.pi*timestamp/duration)
-        dy = .75*np.sin(2*np.pi*timestamp/duration)
+        dx = 1.5*np.sin(phase)
+        dy = .75*np.sin(phase)
         gaze = (.45*np.sin(2*np.pi*timestamp/2.8), .18*np.sin(2*np.pi*timestamp/3.6))
         # Preserve the earlier partial blink amplitude, now spaced over the clip.
         blink = max([.30*(1-min(abs(timestamp-c)/.28,1))**2*(3-2*(1-min(abs(timestamp-c)/.28,1)))
-                     for c in (2.,4.8)] + [0.])
+                     for c in blink_centers] + [0.])
         speech_points = transfer(speech_frame)
         rigid = pose_targets(speech_points, controls, angle, dx, dy)
         head_targets = speech_points[controls]+falloff[controls,None]*(rigid-speech_points[controls])
@@ -136,6 +141,7 @@ def run(output, motion_run=Path("runs/m2-female-smooth-001"),
         brushstroke_aware_arap=dict(mode="directional", gain=brushstroke_gain,
                                     anisotropy=brushstroke_anisotropy,
                                     direction_source="Vermeer source-image structure tensor"),
+        head_period_seconds=head_period,blink_centers_seconds=[float(c) for c in blink_centers],
         max_eye_gaze_pixels=.45,blink_max=.30,lighting="disabled",
         interpretation="Mesh-only speech plus image-plane head pose; eye gaze is reduced to limit deformation."
     )
@@ -149,9 +155,14 @@ def main():
     p.add_argument("--fps",type=int,default=25)
     p.add_argument("--brushstroke-gain",type=float,default=4.)
     p.add_argument("--brushstroke-anisotropy",type=float,default=.97)
+    p.add_argument("--motion-run",type=Path,default=Path("runs/m2-female-smooth-001"))
+    p.add_argument("--audio",type=Path,default=Path("data/audio/female_clip/corpus/clip02.wav"))
+    p.add_argument("--head-period-seconds",type=float)
+    p.add_argument("--blink-period-seconds",type=float)
     a=p.parse_args()
-    print(json.dumps(run(a.output,fps=a.fps,brushstroke_gain=a.brushstroke_gain,
-                         brushstroke_anisotropy=a.brushstroke_anisotropy),indent=2))
+    print(json.dumps(run(a.output,motion_run=a.motion_run,audio=a.audio,fps=a.fps,brushstroke_gain=a.brushstroke_gain,
+                         brushstroke_anisotropy=a.brushstroke_anisotropy,head_period_seconds=a.head_period_seconds,
+                         blink_period_seconds=a.blink_period_seconds),indent=2))
 
 
 if __name__=="__main__":main()

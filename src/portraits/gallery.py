@@ -61,7 +61,7 @@ def portrait_controls(name,landmarks):
     return controls
 
 
-def build_rig(image,landmarks,controls=None,cheeks=None):
+def build_rig(image,landmarks,controls=None,cheeks=None,spacing_scale=1.):
     controls=regularize_controls(map_controls(landmarks) if controls is None else controls)
     outline=landmarks[EDGE_IDS,:2]
     all_controls=np.vstack([controls,outline] if cheeks is None else [controls,outline,cheeks]);width=np.linalg.norm(controls[6]-controls[0])
@@ -76,7 +76,7 @@ def build_rig(image,landmarks,controls=None,cheeks=None):
             if min(np.linalg.norm(np.asarray(points)-[x,y],axis=1))>width*.12:
                 points.append(np.array([x,y]))
     lo=region.min(0)-width*.1;hi=region.max(0)+width*.1
-    spacing=max(3.,width*.075)
+    spacing=max(3. if spacing_scale==1. else 2.,width*.075*spacing_scale)
     for y in np.arange(max(1,lo[1]),min(h-1,hi[1]),spacing):
         for x in np.arange(max(1,lo[0]),min(w-1,hi[0]),spacing):
             if (min(np.linalg.norm(all_controls-[x,y],axis=1))>width*.12 and

@@ -1,0 +1,53 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "frames": 1904,
+  "fps": 30,
+  "duration_seconds": 63.435,
+  "audio_sha256": "b8c57e3b57e4d51b5e68037753624f780b1f015d0b5de361b5ecae8ac266869e",
+  "input_speech_run": "runs\\m2-female-long-speech-001",
+  "head_pose_range_degrees": [
+    -2.5190351790919294,
+    2.51903517909193
+  ],
+  "max_eye_head_attachment_error": 0.1514935461689329,
+  "min_eye_triangle_determinant": 0.9146826783055098,
+  "min_mesh_determinant": 0.16632417300595234,
+  "foldovers": 0,
+  "max_head_collar_strain": 0.4377397702973052,
+  "head_pose_pattern": "smooth oscillation, approximately -2.6 to +2.6 degrees; no monotonic sweep",
+  "brushstroke_aware_arap": {
+    "mode": "directional",
+    "gain": 4.0,
+    "anisotropy": 0.97,
+    "direction_source": "Vermeer source-image structure tensor"
+  },
+  "head_period_seconds": 6.52,
+  "blink_centers_seconds": [
+    2.0,
+    4.8,
+    7.6,
+    10.399999999999999,
+    13.2,
+    16.0,
+    18.799999999999997,
+    21.599999999999998,
+    24.4,
+    27.2,
+    30.0,
+    32.8,
+    35.599999999999994,
+    38.4,
+    41.199999999999996,
+    44.0,
+    46.8,
+    49.599999999999994,
+    52.4,
+    55.199999999999996,
+    58.0,
+    60.8
+  ],
+  "max_eye_gaze_pixels": 0.45,
+  "blink_max": 0.3,
+  "lighting": "disabled",
+  "interpretation": "Mesh-only speech plus image-plane head pose; eye gaze is reduced to limit deformation."
+}

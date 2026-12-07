@@ -44,10 +44,14 @@ local tensor in rest-image coordinates.
 For directional ARAP, each triangle receives a positive-definite metric
 `M = (1-r)I + 2r ddᵀ`, where `d` is the estimated stroke tangent and `r` is
 confidence-scaled anisotropy. The metric has equal trace across triangles, so
-directionality is isolated from scalar stiffness budget. The smaller penalty
-along the stroke tangent lets deformation move more readily along strokes than
-across them. The field is fixed in the painting's rest coordinates across
-frames. This is a hand-designed geometric method, not a learned deformation
+directionality is isolated from scalar stiffness budget. The eigenvalue of `M`
+along the stroke tangent is `1+r` and across it is `1-r`, so the energy
+*stiffens* the stroke axis: stretching or compressing a stroke along its length
+is penalized more, and deformation is accommodated more readily across strokes
+(see `runs/brushstroke_review/METHODS.txt` and
+`test_directional_energy_is_rigid_invariant_and_penalizes_stroke_stretch`). The
+penalty is quadratic and symmetric; it is not a one-sided compression law. The
+field is fixed in the painting's rest coordinates across frames. This is a hand-designed geometric method, not a learned deformation
 network and not a diffusion model.
 
 The solver retains positive-area checks, determinant line search, exact
@@ -140,6 +144,19 @@ on all four in that run. The user-authored mask variant failed convergence on
 three Van Gogh frames; those frames remain flagged and included in the saved
 results. No folds were reported in accepted automatic variants.
 
+**Directional versus automatic isotropic (same scalar budget).** The fair test
+of the direction term is directional against automatic isotropic, not against
+uniform. On along-stroke strain, directional beats automatic only on Van Gogh
+(−4.10% vs −1.56%) and Rembrandt (−6.00% vs −2.35%). Automatic is better on
+Mona Lisa (−11.20% vs −7.36%) and Young Woman (−9.53% vs −7.67%). Across-stroke
+strain is higher for directional than automatic on all four (Van Gogh 0.114 vs
+0.110, Rembrandt 0.051 vs 0.048, Mona Lisa 0.111 vs 0.107, Young Woman 0.180 vs
+0.167). That is the expected cost of stiffening one axis. Directional tracks the
+targets better than automatic on all four. Most of the gain over uniform ARAP
+may come from confidence weighting rather than direction. Do not present
+"directional beats uniform" as evidence that direction causes the gain. The
+Phase 1 shear/angle re-scoring below tests this further.
+
 These results support a technically meaningful, non-universal geometric
 effect. They do not establish perceptual quality. The automatic and manual
 masks are not a human study, and detected image edges can include facial
@@ -212,14 +229,65 @@ See `reports/2026-12-07-echomimic-v1-comfyui-pilot.md` and
 not added to Git. The local environment and compatibility changes under
 `.tools/` were not added either.
 
+### 9. Phase 0–1: corrections, stroke shear metrics, three-model figure — 2026-12-07
+
+Added `src/portraits/stroke_metrics.py` (stroke stretch, cross-axis shear,
+stroke angle change with the region's best-fit rigid rotation removed) and
+synthetic tests. Re-solving the four-painting ablation reproduces the saved
+strain values exactly. On the new 95th-percentile measures, directional ARAP
+has lower stroke stretch than both uniform and automatic isotropic weighting on
+all four paintings (−3.4% to −6.8% versus uniform), and lower shear and angle
+change than uniform on all four. Automatic isotropic weighting has lower shear
+than directional on all four. Margins are small, n = 4, and the scoring field
+is the one the directional arm optimizes; the random-direction control is
+still required.
+
+A flow-versus-exact check found that optical flow overstates the mesh's turban
+distortion by roughly 50× (stretch p95 0.077 from flow, 0.0014 from mesh
+vertices). Flow-based cross-model numbers carry that noise floor.
+
+The three-model figure (source, mesh, SadTalker, EchoMimic V1) is under
+`runs/feature_preserving_review/triptych_three_model/`. Its EchoMimic panel is
+the four-step smoke test and is labeled as not quality-valid in the figure.
+
+See `reports/2026-12-07-phase1-stroke-metrics.md`,
+`runs/brushstroke_review/phase1/`, and the triptych folder's `README.txt`.
+
+### 10. Stroke-unit arm, methods figure, restyled figures — 2026-12-07
+
+A `stroke_units` stiffness mode (watershed stroke units, stiff interiors, soft
+seams, directional metric kept) was run as a fourth ablation arm on the four
+gallery paintings. Distortion inside stroke units falls 13–34% (stretch) and
+10–30% (shear) versus uniform, but strain moves into the seams and whole-paint
+shear is worse than uniform on all four paintings; Young Woman fails the
+geometry gates on 3 of 107 frames. It is a redistribution, not a net gain. See
+`reports/2026-12-07-stroke-units.md`.
+
+Figures now follow the figures4papers style
+(github.com/ChenLiu-1996/figures4papers): `tools/plot_methods_figure.py`
+(`runs/figures/methods_overview`), `tools/plot_stroke_units.py`
+(`runs/stroke-units-001/figures/`), `tools/plot_phase1_ablation.py`, and
+`tools/plot_three_model_comparison.py`.
+
+The 63-second head/gaze/blink render (`runs/m2-female-long-head-001`, 1904
+frames at 30 fps, head period 6.52 s, blink period 2.8 s) has 0 foldovers and a
+minimum determinant of 0.166. From exact mesh correspondences the turban
+stroke-stretch p95 averages 0.13% and shows no trend across 10-second windows
+(`drift_report.json`, `drift_over_time.png`, `tools/plot_long_run_drift.py`).
+
+EchoMimic V1 was re-rendered on Modal at the repository defaults (30 steps,
+`runs/echomimic-modal-v1`, `tools/modal/echomimic_app.py`) and the three-model
+figure rebuilt; read the caveats in
+`runs/feature_preserving_review/triptych_three_model/README.txt`.
+
 ## Presentation figure plan
 
 ### Core slide sequence
 
 1. **Method and painting.** Show a painting crop, its structure-tensor stroke
    field/confidence, and the per-triangle directional stiffness ellipses. Add a
-   small ARAP diagram showing reduced resistance along the stroke tangent and
-   increased resistance across it.
+   small ARAP diagram showing increased resistance along the stroke tangent
+   (strokes keep their length) and reduced resistance across it.
 2. **Controlled visual ablation.** Use the same source, mesh, audio, pose
    trajectory, and motion amplitude for uniform ARAP, confidence-weighted
    isotropic ARAP, and full directional ARAP. Show full frame plus two enlarged
@@ -273,7 +341,7 @@ not added to Git. The local environment and compatibility changes under
 4. Add a short temporal clip only after inspecting foldovers, eye attachment,
    collar strain, and visible popping throughout the whole sequence.
 5. Return to a diffusion comparison after acquiring a usable Hallo2/EchoMimic
-   output. The current EchoMimic four-step render is not usable evidence.
+   output. A 30-step EchoMimic V1 render now exists (`runs/echomimic-modal-v1`, Modal); it re-poses the head and loses the source brushwork on this painting, so read its stroke numbers with the triptych README.
 
 ## Artifact index
 
