@@ -1,0 +1,43 @@
+young_woman: rendered 0/106
+young_woman: rendered 60/106
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "young_woman",
+  "title": "Vermeer, Study of a Young Woman",
+  "frames": 106,
+  "fps": 30,
+  "duration_seconds": 3.533333333333333,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\motion\\ravdess\\corpus\\08\\03-01-01-01-02-01-08.wav",
+  "audio_credit": "RAVDESS actor 8 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): DOGS ARE SITTING BY THE DOOR",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.30816875466598526,
+  "max_boundary_strain": 0.2150135004065135,
+  "max_eye_head_attachment_error": 0.010470051803806798,
+  "solver_failures": 0,
+  "head_angle_range_degrees": [
+    -1.5016580579649674,
+    -2.305334335964997e-06
+  ],
+  "max_head_shift_px": [
+    2.0264366715792144,
+    2.5355347468301614
+  ],
+  "max_lip_opening_px": 13.26432313537193,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 42.518910053563715,
+  "max_brow_raise_px": 1.9012932510042948,
+  "max_gaze_px": 0.0,
+  "max_blink_closure": 0.6447275020964858,
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}

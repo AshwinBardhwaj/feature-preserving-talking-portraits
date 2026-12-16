@@ -1,0 +1,33 @@
+Paintings for the cross-style stroke study. Faithful reproductions of public-domain two-dimensional works,
+downloaded from Wikimedia Commons by tools/acquire_styles.py. Images are cropped, resized, analysed and
+mesh-animated in this project.
+
+van_gogh_1887: Vincent van Gogh, Self-Portrait, 1887; Art Institute of Chicago, 1954.326; Public domain (Wikimedia Commons)
+  https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg
+  Paint handling: short divisionist dabs. Downloaded rendition: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg/3840px-Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  sha256 e258c1bfb2879d6e69c693a6b4069517a316f319eaf6aa9fcafc8786c1c0424e
+
+renoir_samary: Pierre-Auguste Renoir, Portrait of Jeanne Samary, 1877; Pushkin Museum, Moscow; Public domain (Wikimedia Commons)
+  https://commons.wikimedia.org/wiki/File:Renoir_-_Portrait_of_Jeanne_Samary_(1877_Pushkin_Museum).jpg
+  Paint handling: loose, feathered impressionist strokes. Downloaded rendition: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg/3840px-Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  sha256 dee3eaaef780d8a80991c63e2f4184e6c7afd9ebf5901da4d41de04588d6524a
+
+modigliani_hebuterne: Amedeo Modigliani, Jeanne Hébuterne, 1919; Metropolitan Museum of Art, 1956.184.2; Public domain (Wikimedia Commons)
+  https://commons.wikimedia.org/wiki/File:Jeanne_H%C3%A9buterne_(1898%E2%80%931920)_MET_DT2180.jpg
+  Paint handling: flat, outlined colour areas. Downloaded rendition: https://upload.wikimedia.org/wikipedia/commons/4/48/Jeanne_H%C3%A9buterne_%281898%E2%80%931920%29_MET_DT2180.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+  sha256 511c19a042c5b21aa3c13150e0288cf26e26f2b74e78d2d34c4bbbc6fac6310e
+
+sharaku_oniji: Tōshūsai Sharaku, The actor Ōtani Oniji as Yakko Edobei, 1794 (woodblock print); Tokyo National Museum; Public domain (Wikimedia Commons)
+  https://commons.wikimedia.org/wiki/File:The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg
+  Paint handling: flat printed colour, no brushwork. Downloaded rendition: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg/3840px-The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  sha256 f4dd7046149fa0aaaea9878767901831486f6a35c326a019795cd7f72b4ab210
+
+rembrandt_hires: Rembrandt van Rijn, Self-Portrait, 1659; National Gallery of Art, 1937.1.72; CC0 (Wikimedia Commons)
+  https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn,_Self-Portrait,_1659,_NGA_79.jpg
+  Paint handling: late impasto over glazes. Downloaded rendition: https://upload.wikimedia.org/wikipedia/commons/d/d7/Rembrandt_van_Rijn%2C_Self-Portrait%2C_1659%2C_NGA_79.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+  sha256 7364556e5d8fc3ccd0730a79bca73ed45178c5b2b6771f59973a3a4b08d18108
+
+young_woman_hires: Johannes Vermeer, Study of a Young Woman, c. 1665-67; Metropolitan Museum of Art, 1979.396.1; CC0 (Wikimedia Commons)
+  https://commons.wikimedia.org/wiki/File:Study_of_a_Young_Woman_MET_DP353256.jpg
+  Paint handling: smooth blended paint. Downloaded rendition: https://upload.wikimedia.org/wikipedia/commons/2/2b/Study_of_a_Young_Woman_MET_DP353256.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+  sha256 83a6a2b35600ae5fdfcb80740bc373aac38b1643f2f1a1b0b33b55fa92ce1c8d

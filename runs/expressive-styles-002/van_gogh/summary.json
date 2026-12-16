@@ -1,0 +1,112 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "van_gogh",
+  "title": "Van Gogh, Self-Portrait (1889)",
+  "frames": 124,
+  "fps": 30,
+  "duration_seconds": 4.133333333333334,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\motion\\ravdess\\corpus\\07\\03-01-01-01-02-01-07.wav",
+  "audio_credit": "RAVDESS actor 7 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): DOGS ARE SITTING BY THE DOOR",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.13070117633267725,
+  "max_head_fade_strain": 0.18461349888203923,
+  "max_boundary_strain": 0.19031350094468671,
+  "max_eye_head_attachment_error": 4.051951050167788e-11,
+  "solver_failures": 17,
+  "head_angle_range_degrees": [
+    -1.5142721356098263,
+    -2.3266514406758893e-07
+  ],
+  "max_head_shift_px": [
+    2.085870439982178,
+    2.403382273132137
+  ],
+  "max_lip_opening_px": 11.072577906297491,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 43.66761533143731,
+  "max_brow_raise_px": 3.2750711498577982,
+  "max_gaze_px": 0.0,
+  "max_blink_closure": 0.6447275020964858,
+  "amplitude": {
+    "head_roll_degrees": 2.2,
+    "head_dx_eye_widths": 0.1,
+    "head_dy_eye_widths": 0.12,
+    "brow_eye_widths": 0.075,
+    "gaze_eye_widths": 0.055,
+    "blink_closure": 0.72,
+    "cheek_eye_widths": 0.045
+  },
+  "events": {
+    "seed": 7,
+    "pauses": [
+      [
+        0.0,
+        0.97
+      ],
+      [
+        2.99,
+        4.137458
+      ]
+    ],
+    "stressed_syllables": [
+      [
+        1.13,
+        0.8084683842288769
+      ],
+      [
+        1.4,
+        1.0
+      ],
+      [
+        1.7349999999999999,
+        0.7717356129368259
+      ],
+      [
+        2.1799999999999997,
+        0.6091685590208371
+      ],
+      [
+        2.62,
+        0.3729735421882132
+      ]
+    ],
+    "head_accents": [
+      [
+        1.4,
+        1.0
+      ],
+      [
+        2.1799999999999997,
+        0.6091685590208371
+      ]
+    ],
+    "blink_onsets": [
+      3.1121228418382767
+    ],
+    "glances": [],
+    "phrase_poses": [
+      {
+        "start": 0.97,
+        "end": 2.99,
+        "roll": -0.9434675905332666,
+        "dx": 0.7429799831716355,
+        "dy": -0.23980045810652945
+      }
+    ],
+    "speech_start": 0.97,
+    "speech_end": 2.99,
+    "source": "alignment"
+  },
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}

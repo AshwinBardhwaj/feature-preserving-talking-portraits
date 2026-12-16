@@ -1,0 +1,108 @@
+{
+  "continue": {
+    "iistart": "2017-06-24T23:34:26Z",
+    "continue": "||"
+  },
+  "query": {
+    "pages": {
+      "18807613": {
+        "pageid": 18807613,
+        "ns": 6,
+        "title": "File:The actor Otani Oniji II as Yakko Edobei - Sharaku - TNM.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 35037181,
+            "width": 4759,
+            "height": 7402,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg/3840px-The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 3000,
+            "thumbheight": 4666,
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg/3840px-The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 3000,
+              "height": 4666
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:The_actor_Otani_Oniji_II_as_Yakko_Edobei_-_Sharaku_-_TNM.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18807613",
+            "sha1": "fe2435ad4f659b696d7c337482f60b643745d0b5",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2021-11-14 09:57:29",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "<div class=\"fn\">\n<div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>Kabuki Actor \u014ctani Oniji III as Yakko Edobei in the Play The Colored Reins of a Loving Wife (Koi ny\u014db\u014d somewake tazuna)</i></div></div><div style=\"display: none;\">label QS:Len,\"Kabuki Actor \u014ctani Oniji III as Yakko Edobei in the Play The Colored Reins of a Loving Wife (Koi ny\u014db\u014d somewake tazuna)\"</div><div style=\"display: none;\">label QS:Lja,\"\u4e09\u4ee3\u76ee\u5927\u8c37\u9b3c\u6b21\u306e\u6c5f\u6238\u5175\u885b\"</div><div style=\"display: none;\">label QS:Les,\"\u014ctani Oniji III como Yakko Edobei\"</div></div>",
+                "source": "commons-desc-page"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Important Cultural Property of Japan in the Tokyo National Museum|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks with Wikidata item missing author|Artworks digital representation of 2D work|Ukiyo-e in the Tokyo National Museum|\u014ctani Oniji III as Yakko Edobei by T\u014dsh\u016bsai Sharaku",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Artist": {
+                "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Sharaku\" class=\"extiw\" title=\"w:en:Sharaku\"><span title=\"Japanese artist (fl. 1794\u20131795)\">Sharaku</span></a></bdi>",
+                "source": "commons-desc-page"
+              },
+              "ImageDescription": {
+                "value": "Part of the series \"Portraits of actors at three theaters in Edo\". This print depicts the actor Otani Oniji II as Yakko Edobei. This is a first period print and designated collectively together with 26 other prints from the series as <a href=\"https://en.wikipedia.org/wiki/Important_Cultural_Property_of_Japan\" class=\"extiw\" title=\"en:Important Cultural Property of Japan\">Important Cultural Property of Japan</a>.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "1794<div style=\"display: none;\">date QS:P571,+1794-00-00T00:00:00Z/9</div>",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.emuseum.jp/detail/100297/026?word=&amp;d_lang=en&amp;s_lang=en&amp;class=1&amp;title=&amp;c_e=&amp;region=&amp;era=&amp;cptype=&amp;owner=&amp;pos=193&amp;num=1&amp;mode=detail&amp;century=\">[1]</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

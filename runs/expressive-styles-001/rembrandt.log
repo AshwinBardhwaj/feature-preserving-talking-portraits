@@ -1,0 +1,43 @@
+rembrandt: rendered 0/108
+rembrandt: rendered 60/108
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "rembrandt",
+  "title": "Rembrandt, Self-Portrait (1659)",
+  "frames": 108,
+  "fps": 30,
+  "duration_seconds": 3.6,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\motion\\ravdess\\corpus\\05\\03-01-01-01-01-01-05.wav",
+  "audio_credit": "RAVDESS actor 5 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): KIDS ARE TALKING BY THE DOOR",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.3034462955204614,
+  "max_boundary_strain": 0.22766732477479001,
+  "max_eye_head_attachment_error": 1.664066208866694e-12,
+  "solver_failures": 3,
+  "head_angle_range_degrees": [
+    -1.4137784035625243,
+    -3.7120667176632326e-06
+  ],
+  "max_head_shift_px": [
+    2.0417116778122364,
+    2.702596867369905
+  ],
+  "max_lip_opening_px": 11.958506956152656,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 42.79049467408211,
+  "max_brow_raise_px": 1.6368148916462024,
+  "max_gaze_px": 0.0,
+  "max_blink_closure": 0.6447275020964858,
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}

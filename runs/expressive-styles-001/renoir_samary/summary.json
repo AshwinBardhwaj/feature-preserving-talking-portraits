@@ -1,0 +1,184 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "renoir_samary",
+  "title": "Renoir, Jeanne Samary (1877)",
+  "frames": 195,
+  "fps": 30,
+  "duration_seconds": 6.5,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\audio\\female_clip\\corpus\\clip02.wav",
+  "audio_credit": "LibriSpeech excerpt; see data/audio/female_clip/CREDITS.txt",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.22731648835624302,
+  "max_boundary_strain": 0.24814284824575147,
+  "max_eye_head_attachment_error": 2.710066255772339e-12,
+  "solver_failures": 0,
+  "head_angle_range_degrees": [
+    -1.406901873974242,
+    1.5134250086106482
+  ],
+  "max_head_shift_px": [
+    2.2044510507616937,
+    3.481554898632672
+  ],
+  "max_lip_opening_px": 13.893974929926777,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 46.153226090923226,
+  "max_brow_raise_px": 3.4614919568192417,
+  "max_gaze_px": 1.996428527019819,
+  "max_blink_closure": 0.7195140306109145,
+  "amplitude": {
+    "head_roll_degrees": 2.2,
+    "head_dx_eye_widths": 0.1,
+    "head_dy_eye_widths": 0.12,
+    "brow_eye_widths": 0.075,
+    "gaze_eye_widths": 0.055,
+    "blink_closure": 0.72,
+    "cheek_eye_widths": 0.045
+  },
+  "events": {
+    "seed": 7,
+    "pauses": [
+      [
+        0.0,
+        0.48
+      ],
+      [
+        2.48,
+        3.68
+      ],
+      [
+        6.24,
+        6.53
+      ]
+    ],
+    "stressed_syllables": [
+      [
+        0.515,
+        0.8313442831484176
+      ],
+      [
+        0.625,
+        0.9480266967308922
+      ],
+      [
+        0.815,
+        1.0
+      ],
+      [
+        1.0350000000000001,
+        0.6650263066732406
+      ],
+      [
+        1.38,
+        0.4952867895141824
+      ],
+      [
+        1.54,
+        0.34895340354453
+      ],
+      [
+        1.75,
+        0.3280557920009824
+      ],
+      [
+        1.87,
+        0.34388637062597716
+      ],
+      [
+        2.0549999999999997,
+        0.4257977206366799
+      ],
+      [
+        3.715,
+        0.6980359590419561
+      ],
+      [
+        3.84,
+        0.9729941689847899
+      ],
+      [
+        4.075,
+        0.7180630468880846
+      ],
+      [
+        4.66,
+        0.9190163389114951
+      ],
+      [
+        5.1850000000000005,
+        0.35900962758724614
+      ],
+      [
+        5.455,
+        0.29142928943945073
+      ],
+      [
+        5.65,
+        0.6434973296841962
+      ]
+    ],
+    "head_accents": [
+      [
+        0.815,
+        1.0
+      ],
+      [
+        3.84,
+        0.9729941689847899
+      ],
+      [
+        4.66,
+        0.9190163389114951
+      ],
+      [
+        5.65,
+        0.6434973296841962
+      ]
+    ],
+    "blink_onsets": [
+      2.5503032426819314,
+      5.55
+    ],
+    "glances": [
+      {
+        "leave": 2.530338100359281,
+        "back": 3.8585294116498785,
+        "target": [
+          -0.7864824101301157,
+          0.4003006639157113
+        ]
+      }
+    ],
+    "phrase_poses": [
+      {
+        "start": 0.48,
+        "end": 3.68,
+        "roll": -0.9434675905332666,
+        "dx": 0.7429799831716355,
+        "dy": -0.23980045810652945
+      },
+      {
+        "start": 3.68,
+        "end": 6.24,
+        "roll": 0.930454394967944,
+        "dx": 0.2036857131959023,
+        "dy": 0.3564833145024554
+      }
+    ],
+    "speech_start": 0.48,
+    "speech_end": 6.24,
+    "source": "alignment"
+  },
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}

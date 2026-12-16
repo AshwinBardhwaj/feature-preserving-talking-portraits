@@ -1,0 +1,43 @@
+mona_lisa: rendered 0/99
+mona_lisa: rendered 60/99
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "mona_lisa",
+  "title": "Leonardo, Mona Lisa",
+  "frames": 99,
+  "fps": 30,
+  "duration_seconds": 3.3,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\motion\\ravdess\\corpus\\04\\03-01-01-01-01-01-04.wav",
+  "audio_credit": "RAVDESS actor 4 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): KIDS ARE TALKING BY THE DOOR",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.3605097103136534,
+  "max_boundary_strain": 0.19161552570894094,
+  "max_eye_head_attachment_error": 4.2810303020275414e-12,
+  "solver_failures": 0,
+  "head_angle_range_degrees": [
+    -1.3520266175556734,
+    -3.7120667176632326e-06
+  ],
+  "max_head_shift_px": [
+    1.9206430149234814,
+    2.4678354675217555
+  ],
+  "max_lip_opening_px": 11.895403926737702,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 40.555605585995735,
+  "max_brow_raise_px": 3.04167041894968,
+  "max_gaze_px": 0.0,
+  "max_blink_closure": 0.6447275020964858,
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}

@@ -1,0 +1,101 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "202447185": {
+        "pageid": 202447185,
+        "ns": 6,
+        "title": "File:Renoir - Portrait of Jeanne Samary (1877 Pushkin Museum).jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 41249268,
+            "width": 7604,
+            "height": 9207,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg/3840px-Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 3000,
+            "thumbheight": 3632,
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg/3840px-Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 3000,
+              "height": 3632
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Renoir_-_Portrait_of_Jeanne_Samary_%281877_Pushkin_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Renoir_-_Portrait_of_Jeanne_Samary_(1877_Pushkin_Museum).jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202447185",
+            "sha1": "18136da90b7153755fd16e4fd0b400f5d787a416",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2026-10-30 06:17:22",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "<div class=\"fn\">\n<div style=\"font-size:0.9em;display:inline-block;\">French:  <div style=\"display:inline-block\" dir=\"ltr\" lang=\"fr\"><i>Portrait de l'actrice Jeanne Samary\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q3807740#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span></i></div></div><br><div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>Portrait of the actress Jeanne Samary</i></div></div><div style=\"display: none;\">title QS:P1476,fr:\"Portrait de l'actrice Jeanne Samary\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q3807740#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Lfr,\"Portrait de l'actrice Jeanne Samary\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q3807740#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Lit,\"Jeanne Samary in abito scollato\"</div><div style=\"display: none;\">label QS:Lcv,\"\u0416\u0430\u043d\u043d\u0430 \u0421\u0430\u043c\u0430\u0440\u0438 \u0430\u043a\u0442\u0440\u0438\u0441\u0430\u043d \u0441\u04d1\u043d\u0430\u0440\u04d7\"</div><div style=\"display: none;\">label QS:Lde,\"Portr\u00e4t der Schauspielerin Jeanne Samary\"</div><div style=\"display: none;\">label QS:Lhy,\"\u0534\u0565\u0580\u0561\u057d\u0561\u0576\u0578\u0582\u0570\u056b \u053a\u0561\u0576\u0576\u0561 \u054d\u0561\u0574\u0561\u0580\u056b\u056b \u0564\u056b\u0574\u0561\u0576\u056f\u0561\u0580\u0568\"</div><div style=\"display: none;\">label QS:Lja,\"\u5973\u512a\u30b8\u30e3\u30f3\u30cc\u30fb\u30b5\u30de\u30ea\u30fc\u306e\u8096\u50cf\"</div><div style=\"display: none;\">label QS:Lsv,\"Portr\u00e4tt av Jeanne Samary\"</div><div style=\"display: none;\">label QS:Lmk,\"\u041c\u0435\u0447\u0442\u0430\u0435\u045a\u0435 (\u0420\u0435\u043d\u043e\u0430\u0440)\"</div><div style=\"display: none;\">label QS:Lhe,\"\u05d3\u05d9\u05d5\u05e7\u05df \u05d4\u05e9\u05d7\u05e7\u05e0\u05d9\u05ea \u05d6'\u05d0\u05df \u05e1\u05d0\u05de\u05d0\u05e8\u05d9, \u05de\u05e2\u05e9\u05d4 \u05d9\u05d3\u05d9 \u05e4\u05d9\u05d9\u05e8 \u05d0\u05d5\u05d2\u05d5\u05e1\u05d8 \u05e8\u05e0\u05d5\u05d0\u05e8\"</div><div style=\"display: none;\">label QS:Lnl,\"Jeanne Samary in abito scollato\"</div><div style=\"display: none;\">label QS:Les,\"Jeanne Samary con vestido escotado\"</div><div style=\"display: none;\">label QS:Luk,\"\u041f\u043e\u0440\u0442\u0440\u0435\u0442 \u0430\u043a\u0442\u043e\u0440\u043a\u0438 \u0416\u0430\u043d\u043d\u0438 \u0421\u0430\u043c\u0430\u0440\u0456 \u0443 \u043f\u043e\u0432\u043d\u0438\u0439 \u0437\u0440\u0456\u0441\u0442\"</div><div style=\"display: none;\">label QS:Lko,\"\ubc31\uc77c\ubabd\"</div><div style=\"display: none;\">label QS:Len,\"Portrait of the actress Jeanne Samary\"</div><div style=\"display: none;\">label QS:Lkk,\"\u0410\u043a\u0442\u0440\u0438\u0441\u0430 \u0416\u0430\u043d\u043d\u0430 \u0421\u0430\u043c\u0430\u0440\u0438\u0434\u0456\u04a3 \u043f\u043e\u0440\u0442\u0440\u0435\u0442\u0456\"</div><div style=\"display: none;\">label QS:Lru,\"\u041f\u043e\u0440\u0442\u0440\u0435\u0442 \u0430\u043a\u0442\u0440\u0438\u0441\u044b \u0416\u0430\u043d\u043d\u044b \u0421\u0430\u043c\u0430\u0440\u0438\"</div></div>",
+                "source": "commons-desc-page"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "The Actress Jeanne Samary (Pierre-Auguste Renoir - Pushkin Museum)|Ivan Morozov's collection|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Artworks with known accession number|Large images|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks missing digital representation of for 2D work|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Artworks with SDC link missing|PD-art-old-100-expired missing SDC copyright status|Creator Pierre-Auguste Renoir missing SDC depicts|Works by Pierre-Auguste Renoir by Fezzi number|Files uploaded by Surajr7",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Artist": {
+                "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pierre-Auguste_Renoir\" class=\"extiw\" title=\"w:en:Pierre-Auguste Renoir\"><span title=\"French painter and sculptor (1841\u20131919)\">Pierre-Auguste Renoir</span></a></bdi>",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "1877\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q3807740#P571\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.arts-museum.ru/data/fonds/europe_and_america/j/2001_3000/6108_Portret_Zhanny_Samari/?lang=en\">Pushkin Museum</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,716 @@
+{
+  "source": "mfa",
+  "raw_textgrid_sha256": "9f7b70f7e5d33b0ef6c33c5dcecb89f4a87d91af2a0f76966d7858d3ed1c6c89",
+  "audio_sha256": "e81ecc8056a4fb6978e501a01dac21d751cb5796f3199e9bcddf87b92618ccbd",
+  "transcript_sha256": "db7596865cc989f095f75c6f5a0d693fac0dd312d6ca44b2c3fccea712275778",
+  "duration_seconds": 6.53,
+  "time_origin_seconds": 0,
+  "audio_path": "data\\audio\\female_clip\\corpus\\clip02.wav",
+  "mesh_path": "runs\\articulation-review-001\\mesh.npz",
+  "mesh_sha256": "6bed6ccba8c65b4a2942a942b65306717b23de4caa2b42885cf433b49c4886f2",
+  "articulation_model": "inner_outer_lips_v2",
+  "raw_textgrid_file": "clip02.TextGrid",
+  "acoustic_model": "english_us_arpa",
+  "dictionary": "english_us_arpa",
+  "phones": [
+    {
+      "start": 0.0,
+      "end": 0.48,
+      "label": "sil",
+      "pose": "rest"
+    },
+    {
+      "start": 0.48,
+      "end": 0.55,
+      "label": "AY1",
+      "pose": "open"
+    },
+    {
+      "start": 0.55,
+      "end": 0.6,
+      "label": "M",
+      "pose": "closed"
+    },
+    {
+      "start": 0.6,
+      "end": 0.65,
+      "label": "AH1",
+      "pose": "open"
+    },
+    {
+      "start": 0.65,
+      "end": 0.69,
+      "label": "S",
+      "pose": "consonant"
+    },
+    {
+      "start": 0.69,
+      "end": 0.74,
+      "label": "T",
+      "pose": "consonant"
+    },
+    {
+      "start": 0.74,
+      "end": 0.79,
+      "label": "K",
+      "pose": "consonant"
+    },
+    {
+      "start": 0.79,
+      "end": 0.84,
+      "label": "AH1",
+      "pose": "open"
+    },
+    {
+      "start": 0.84,
+      "end": 0.89,
+      "label": "M",
+      "pose": "closed"
+    },
+    {
+      "start": 0.89,
+      "end": 0.95,
+      "label": "AH0",
+      "pose": "open"
+    },
+    {
+      "start": 0.95,
+      "end": 1.01,
+      "label": "N",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.01,
+      "end": 1.06,
+      "label": "AH1",
+      "pose": "open"
+    },
+    {
+      "start": 1.06,
+      "end": 1.12,
+      "label": "DH",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.12,
+      "end": 1.19,
+      "label": "ER0",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.19,
+      "end": 1.25,
+      "label": "D",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.25,
+      "end": 1.51,
+      "label": "EY1",
+      "pose": "wide"
+    },
+    {
+      "start": 1.51,
+      "end": 1.57,
+      "label": "AE1",
+      "pose": "open"
+    },
+    {
+      "start": 1.57,
+      "end": 1.6,
+      "label": "N",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.6,
+      "end": 1.64,
+      "label": "D",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.64,
+      "end": 1.73,
+      "label": "S",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.73,
+      "end": 1.77,
+      "label": "IY1",
+      "pose": "wide"
+    },
+    {
+      "start": 1.77,
+      "end": 1.84,
+      "label": "Y",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.84,
+      "end": 1.9,
+      "label": "UH1",
+      "pose": "rounded"
+    },
+    {
+      "start": 1.9,
+      "end": 1.93,
+      "label": "R",
+      "pose": "consonant"
+    },
+    {
+      "start": 1.93,
+      "end": 2.02,
+      "label": "HH",
+      "pose": "consonant"
+    },
+    {
+      "start": 2.02,
+      "end": 2.09,
+      "label": "AH1",
+      "pose": "open"
+    },
+    {
+      "start": 2.09,
+      "end": 2.18,
+      "label": "Z",
+      "pose": "consonant"
+    },
+    {
+      "start": 2.18,
+      "end": 2.25,
+      "label": "B",
+      "pose": "closed"
+    },
+    {
+      "start": 2.25,
+      "end": 2.31,
+      "label": "AH0",
+      "pose": "open"
+    },
+    {
+      "start": 2.31,
+      "end": 2.43,
+      "label": "N",
+      "pose": "consonant"
+    },
+    {
+      "start": 2.43,
+      "end": 2.48,
+      "label": "D",
+      "pose": "consonant"
+    },
+    {
+      "start": 2.48,
+      "end": 3.68,
+      "label": "sil",
+      "pose": "rest"
+    },
+    {
+      "start": 3.68,
+      "end": 3.75,
+      "label": "AY1",
+      "pose": "open"
+    },
+    {
+      "start": 3.75,
+      "end": 3.81,
+      "label": "W",
+      "pose": "rounded"
+    },
+    {
+      "start": 3.81,
+      "end": 3.87,
+      "label": "AA1",
+      "pose": "open"
+    },
+    {
+      "start": 3.87,
+      "end": 3.9,
+      "label": "N",
+      "pose": "consonant"
+    },
+    {
+      "start": 3.9,
+      "end": 3.91,
+      "label": "T",
+      "pose": "consonant"
+    },
+    {
+      "start": 3.91,
+      "end": 3.94,
+      "label": "T",
+      "pose": "consonant"
+    },
+    {
+      "start": 3.94,
+      "end": 4.01,
+      "label": "IH0",
+      "pose": "wide"
+    },
+    {
+      "start": 4.01,
+      "end": 4.04,
+      "label": "HH",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.04,
+      "end": 4.11,
+      "label": "AE1",
+      "pose": "open"
+    },
+    {
+      "start": 4.11,
+      "end": 4.14,
+      "label": "V",
+      "pose": "labiodental"
+    },
+    {
+      "start": 4.14,
+      "end": 4.18,
+      "label": "AH0",
+      "pose": "open"
+    },
+    {
+      "start": 4.18,
+      "end": 4.3,
+      "label": "K",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.3,
+      "end": 4.34,
+      "label": "AA2",
+      "pose": "open"
+    },
+    {
+      "start": 4.34,
+      "end": 4.38,
+      "label": "N",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.38,
+      "end": 4.43,
+      "label": "S",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.43,
+      "end": 4.48,
+      "label": "AH0",
+      "pose": "open"
+    },
+    {
+      "start": 4.48,
+      "end": 4.51,
+      "label": "L",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.51,
+      "end": 4.62,
+      "label": "T",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.62,
+      "end": 4.7,
+      "label": "EY1",
+      "pose": "wide"
+    },
+    {
+      "start": 4.7,
+      "end": 4.81,
+      "label": "SH",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.81,
+      "end": 4.84,
+      "label": "AH0",
+      "pose": "open"
+    },
+    {
+      "start": 4.84,
+      "end": 4.87,
+      "label": "N",
+      "pose": "consonant"
+    },
+    {
+      "start": 4.87,
+      "end": 4.9,
+      "label": "sil",
+      "pose": "rest"
+    },
+    {
+      "start": 4.9,
+      "end": 4.95,
+      "label": "W",
+      "pose": "rounded"
+    },
+    {
+      "start": 4.95,
+      "end": 5.01,
+      "label": "IH0",
+      "pose": "wide"
+    },
+    {
+      "start": 5.01,
+      "end": 5.05,
+      "label": "TH",
+      "pose": "consonant"
+    },
+    {
+      "start": 5.05,
+      "end": 5.13,
+      "label": "HH",
+      "pose": "consonant"
+    },
+    {
+      "start": 5.13,
+      "end": 5.24,
+      "label": "IH1",
+      "pose": "wide"
+    },
+    {
+      "start": 5.24,
+      "end": 5.3,
+      "label": "M",
+      "pose": "closed"
+    },
+    {
+      "start": 5.3,
+      "end": 5.35,
+      "label": "AH0",
+      "pose": "open"
+    },
+    {
+      "start": 5.35,
+      "end": 5.41,
+      "label": "B",
+      "pose": "closed"
+    },
+    {
+      "start": 5.41,
+      "end": 5.5,
+      "label": "AW1",
+      "pose": "open"
+    },
+    {
+      "start": 5.5,
+      "end": 5.55,
+      "label": "T",
+      "pose": "consonant"
+    },
+    {
+      "start": 5.55,
+      "end": 5.63,
+      "label": "HH",
+      "pose": "consonant"
+    },
+    {
+      "start": 5.63,
+      "end": 5.67,
+      "label": "AO1",
+      "pose": "rounded"
+    },
+    {
+      "start": 5.67,
+      "end": 5.75,
+      "label": "R",
+      "pose": "consonant"
+    },
+    {
+      "start": 5.75,
+      "end": 5.86,
+      "label": "S",
+      "pose": "consonant"
+    },
+    {
+      "start": 5.86,
+      "end": 6.03,
+      "label": "IH0",
+      "pose": "wide"
+    },
+    {
+      "start": 6.03,
+      "end": 6.24,
+      "label": "Z",
+      "pose": "consonant"
+    },
+    {
+      "start": 6.24,
+      "end": 6.53,
+      "label": "sil",
+      "pose": "rest"
+    }
+  ],
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.48,
+      "label": "",
+      "source_label": "<eps>"
+    },
+    {
+      "start": 0.48,
+      "end": 0.55,
+      "label": "i"
+    },
+    {
+      "start": 0.55,
+      "end": 0.74,
+      "label": "must"
+    },
+    {
+      "start": 0.74,
+      "end": 0.89,
+      "label": "come"
+    },
+    {
+      "start": 0.89,
+      "end": 1.19,
+      "label": "another"
+    },
+    {
+      "start": 1.19,
+      "end": 1.51,
+      "label": "day"
+    },
+    {
+      "start": 1.51,
+      "end": 1.64,
+      "label": "and"
+    },
+    {
+      "start": 1.64,
+      "end": 1.77,
+      "label": "see"
+    },
+    {
+      "start": 1.77,
+      "end": 1.93,
+      "label": "your"
+    },
+    {
+      "start": 1.93,
+      "end": 2.48,
+      "label": "husband"
+    },
+    {
+      "start": 2.48,
+      "end": 3.68,
+      "label": "",
+      "source_label": "<eps>"
+    },
+    {
+      "start": 3.68,
+      "end": 3.75,
+      "label": "i"
+    },
+    {
+      "start": 3.75,
+      "end": 3.91,
+      "label": "want"
+    },
+    {
+      "start": 3.91,
+      "end": 4.01,
+      "label": "to"
+    },
+    {
+      "start": 4.01,
+      "end": 4.14,
+      "label": "have"
+    },
+    {
+      "start": 4.14,
+      "end": 4.18,
+      "label": "a"
+    },
+    {
+      "start": 4.18,
+      "end": 4.87,
+      "label": "consultation"
+    },
+    {
+      "start": 4.87,
+      "end": 4.9,
+      "label": "",
+      "source_label": "<eps>"
+    },
+    {
+      "start": 4.9,
+      "end": 5.05,
+      "label": "with"
+    },
+    {
+      "start": 5.05,
+      "end": 5.3,
+      "label": "him"
+    },
+    {
+      "start": 5.3,
+      "end": 5.55,
+      "label": "about"
+    },
+    {
+      "start": 5.55,
+      "end": 6.24,
+      "label": "horses"
+    },
+    {
+      "start": 6.24,
+      "end": 6.53,
+      "label": "",
+      "source_label": "<eps>"
+    }
+  ],
+  "manual_corrections": [],
+  "transition_seconds": null,
+  "anticipation_seconds": 0,
+  "frame_sampling": "frame centers at 60 fps",
+  "closures": [
+    {
+      "phone": "M",
+      "phone_index": 2,
+      "midpoint": 0.575,
+      "hold_start": 0.565,
+      "hold_end": 0.585,
+      "attack_seconds": 0.07,
+      "release_seconds": 0.085,
+      "full_closed_frames": [
+        34
+      ]
+    },
+    {
+      "phone": "M",
+      "phone_index": 8,
+      "midpoint": 0.865,
+      "hold_start": 0.855,
+      "hold_end": 0.875,
+      "attack_seconds": 0.07,
+      "release_seconds": 0.085,
+      "full_closed_frames": [
+        51,
+        52
+      ]
+    },
+    {
+      "phone": "B",
+      "phone_index": 27,
+      "midpoint": 2.215,
+      "hold_start": 2.201,
+      "hold_end": 2.2289999999999996,
+      "attack_seconds": 0.07,
+      "release_seconds": 0.085,
+      "full_closed_frames": [
+        132,
+        133
+      ]
+    },
+    {
+      "phone": "M",
+      "phone_index": 60,
+      "midpoint": 5.27,
+      "hold_start": 5.258,
+      "hold_end": 5.281999999999999,
+      "attack_seconds": 0.07,
+      "release_seconds": 0.085,
+      "full_closed_frames": [
+        315,
+        316
+      ]
+    },
+    {
+      "phone": "B",
+      "phone_index": 62,
+      "midpoint": 5.38,
+      "hold_start": 5.367999999999999,
+      "hold_end": 5.392,
+      "attack_seconds": 0.07,
+      "release_seconds": 0.085,
+      "full_closed_frames": [
+        322,
+        323
+      ]
+    }
+  ],
+  "human_boundary_reference": null,
+  "timing_accuracy_status": "NOT_MEASURED: requires independent human boundary marks",
+  "mapping": {
+    "rest": [
+      "",
+      "<eps>",
+      "sil",
+      "sp"
+    ],
+    "closed": [
+      "B",
+      "M",
+      "P"
+    ],
+    "open": [
+      "AA",
+      "AE",
+      "AH",
+      "AW",
+      "AY"
+    ],
+    "wide": [
+      "EH",
+      "EY",
+      "IH",
+      "IY"
+    ],
+    "rounded": [
+      "AO",
+      "OW",
+      "OY",
+      "UH",
+      "UW",
+      "W"
+    ],
+    "labiodental": [
+      "F",
+      "V"
+    ],
+    "consonant": [
+      "CH",
+      "D",
+      "DH",
+      "ER",
+      "G",
+      "HH",
+      "JH",
+      "K",
+      "L",
+      "N",
+      "NG",
+      "R",
+      "S",
+      "SH",
+      "T",
+      "TH",
+      "Y",
+      "Z",
+      "ZH"
+    ]
+  },
+  "fps": 60,
+  "temporal_model": "contextual_pose_weights_gaussian45ms_bilabial_C2_envelopes",
+  "smoothing": {
+    "grid_hz": 1000,
+    "sigma_seconds": 0.045,
+    "kernel_support_seconds": 0.135,
+    "consonant_weight": 0.25,
+    "vowel_context_weight": 0.75,
+    "context_radius_seconds": 0.2,
+    "closure_attack_seconds": 0.07,
+    "closure_release_seconds": 0.085,
+    "phase": "symmetric offline smoothing; no global audio offset",
+    "note": "Pose influence overlaps acoustic boundaries intentionally; visual timing must be reviewed"
+  },
+  "source_timing_hash": "a8d4a70607edaac5c9a5540cf4010a52b391ef0c972d233b340abfaa0ec3b6f7"
+}

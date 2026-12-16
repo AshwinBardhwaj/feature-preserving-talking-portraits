@@ -1,0 +1,11 @@
+{
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Rembrandt_van_Rijn%2C_Self-Portrait%2C_1659%2C_NGA_79.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "path": "data\\styles\\rembrandt_hires.jpg",
+  "sha256": "7364556e5d8fc3ccd0730a79bca73ed45178c5b2b6771f59973a3a4b08d18108",
+  "original_size": [
+    3090,
+    4000
+  ],
+  "description_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn,_Self-Portrait,_1659,_NGA_79.jpg",
+  "licence": "CC0"
+}

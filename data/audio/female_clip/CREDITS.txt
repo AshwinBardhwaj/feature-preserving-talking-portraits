@@ -1,0 +1,10 @@
+Speech: LibriSpeech test-clean utterance 2094-142345-0052.
+Reader: amycsj (speaker 2094; official corpus metadata label F).
+Book: Adam Bede by George Eliot; Book 1, Chapter 6, The Hall Farm.
+Dataset: https://www.openslr.org/12
+License: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+LibriSpeech (c) 2014 Vassil Panayotov; prepared with assistance of Daniel Povey.
+Original audio from LibriVox. Preserve these credits and the license on reuse.
+Modification: lossless decode of corpus FLAC to mono 16 kHz PCM16 WAV; no trimming,
+resampling or gain change. No claim of reader endorsement or private consent.

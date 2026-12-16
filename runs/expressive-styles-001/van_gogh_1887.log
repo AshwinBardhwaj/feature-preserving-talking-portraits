@@ -1,0 +1,44 @@
+van_gogh_1887: rendered 0/124
+van_gogh_1887: rendered 60/124
+van_gogh_1887: rendered 120/124
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "van_gogh_1887",
+  "title": "Van Gogh, Self-Portrait (1887)",
+  "frames": 124,
+  "fps": 30,
+  "duration_seconds": 4.133333333333334,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\motion\\ravdess\\corpus\\07\\03-01-01-01-02-01-07.wav",
+  "audio_credit": "RAVDESS actor 7 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): DOGS ARE SITTING BY THE DOOR",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.28024469182989226,
+  "max_boundary_strain": 0.19776873207079537,
+  "max_eye_head_attachment_error": 5.714901893610969e-12,
+  "solver_failures": 3,
+  "head_angle_range_degrees": [
+    -1.5142721356098263,
+    -2.3266514406758893e-07
+  ],
+  "max_head_shift_px": [
+    1.9013353919944571,
+    2.1907572439816847
+  ],
+  "max_lip_opening_px": 10.998703241894392,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 39.80438138543778,
+  "max_brow_raise_px": 2.9853286039078335,
+  "max_gaze_px": 0.0,
+  "max_blink_closure": 0.6447275020964858,
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}

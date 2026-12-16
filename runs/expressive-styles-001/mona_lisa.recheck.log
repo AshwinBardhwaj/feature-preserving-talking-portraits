@@ -1,0 +1,12 @@
+{
+  "portrait": "mona_lisa",
+  "frames": 99,
+  "seed": 7,
+  "foldovers": 0,
+  "min_determinant": 0.3605097103136534,
+  "max_head_fade_strain": 0.1685715613081314,
+  "max_boundary_strain_all_motion": 0.19161552570894094,
+  "max_eye_head_attachment_error": 4.2810303020275414e-12,
+  "solver_line_search_stops": 0,
+  "note": "Same solve as the render, frame by frame, without drawing. head_fade_strain is the head pose alone in the band where it fades into the fixed border; max_boundary_strain_all_motion also counts lips, jaw and beard inside that band."
+}

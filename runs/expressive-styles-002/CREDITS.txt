@@ -1,0 +1,15 @@
+﻿Credits for runs/expressive-styles-002 (tools/render_expressive_portrait.py).
+
+Artwork: faithful reproductions of public-domain paintings. New works and full-resolution scans: see data/styles/CREDITS.txt
+(Wikimedia Commons; source page, licence and sha256 per file). Earlier gallery works: see data/gallery/ credits.
+
+Driving audio per clip:
+  mona_lisa: Leonardo, Mona Lisa <- RAVDESS actor 4 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): KIDS ARE TALKING BY THE DOOR
+  rembrandt: Rembrandt, Self-Portrait (1659) <- RAVDESS actor 5 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): KIDS ARE TALKING BY THE DOOR
+  renoir_samary: Renoir, Jeanne Samary (1877) <- LibriSpeech excerpt; see data/audio/female_clip/CREDITS.txt
+  van_gogh: Van Gogh, Self-Portrait (1889) <- RAVDESS actor 7 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): DOGS ARE SITTING BY THE DOOR
+  van_gogh_1887: Van Gogh, Self-Portrait (1887) <- RAVDESS actor 7 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): DOGS ARE SITTING BY THE DOOR
+  young_woman: Vermeer, Study of a Young Woman <- RAVDESS actor 8 (Livingstone & Russo 2018, CC BY-NC-SA 4.0): DOGS ARE SITTING BY THE DOOR
+
+Motion: lips from machine alignment (not validated); head, brows, blinks and glances are authored rules driven by the audio (portraits.speech_motion), seeded. Not measured from any sitter or speaker.
+

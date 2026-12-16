@@ -1,0 +1,45 @@
+renoir_samary: rendered 0/195
+renoir_samary: rendered 60/195
+renoir_samary: rendered 120/195
+renoir_samary: rendered 180/195
+{
+  "status": "REVIEW_REQUIRED",
+  "portrait": "renoir_samary",
+  "title": "Renoir, Jeanne Samary (1877)",
+  "frames": 195,
+  "fps": 30,
+  "duration_seconds": 6.5,
+  "resolution": [
+    896,
+    1120
+  ],
+  "seed": 7,
+  "audio": "data\\audio\\female_clip\\corpus\\clip02.wav",
+  "audio_credit": "LibriSpeech excerpt; see data/audio/female_clip/CREDITS.txt",
+  "foldovers": 0,
+  "uncovered_pixels": 0,
+  "min_determinant": 0.22731648835624302,
+  "max_boundary_strain": 0.24814284824575147,
+  "max_eye_head_attachment_error": 2.710066255772339e-12,
+  "solver_failures": 0,
+  "head_angle_range_degrees": [
+    -1.406901873974242,
+    1.5134250086106482
+  ],
+  "max_head_shift_px": [
+    2.2044510507616937,
+    3.481554898632672
+  ],
+  "max_lip_opening_px": 13.893974929926777,
+  "eyes_animated": [
+    "left",
+    "right"
+  ],
+  "eye_width_px": 46.153226090923226,
+  "max_brow_raise_px": 3.4614919568192417,
+  "max_gaze_px": 1.996428527019819,
+  "max_blink_closure": 0.7195140306109145,
+  "motion": "Lips: aligned visemes gated and supplemented by loudness (as tools/render_browning_head.py). Jaw and cheeks follow the lips. Head, brows, blinks and glances: authored rules driven by the audio and its alignment, seeded (portraits.speech_motion). Not measured from the sitter or the speaker.",
+  "interior": "Dark recess in the portrait's own shadow colour; no teeth.",
+  "human_review": "Lip timing is machine-aligned and not validated; playback has not been watched by a person."
+}
