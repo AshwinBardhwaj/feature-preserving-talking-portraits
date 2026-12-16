@@ -25,6 +25,7 @@ import cv2
 import numpy as np
 import soundfile as sf
 from PIL import Image
+from scipy.ndimage import binary_fill_holes
 
 sys.path.insert(0, str(Path(__file__).parent))
 import render_browning_head as browning
@@ -42,6 +43,7 @@ from portraits.warp import inverse_warp
 FPS = 30
 UPSCALE = 2
 MARGIN = 60.
+BACKGROUND_RIM = 16
 EYE_LANDMARKS = {"left": dict(corners=[33, 133], upper=[160, 159, 158], lower=[144, 145, 153], iris=[468, 469, 470, 471, 472], brow=[70, 63, 105, 66, 107], cheek=205),
                  "right": dict(corners=[362, 263], upper=[385, 386, 387], lower=[380, 374, 373], iris=[473, 474, 475, 476, 477], brow=[336, 296, 334, 293, 300], cheek=425)}
 FEMALE_CLIP = dict(audio="data/audio/female_clip/corpus/clip02.wav", timing="data/audio/female_clip/alignment-smooth-001/timing.json",
@@ -89,6 +91,51 @@ def eyes_from_landmarks(landmarks):
     return eyes, brows, cheeks
 
 
+def figure_silhouette(image, landmarks):
+    """Segment the painted sitter from the background, seeded by face landmarks."""
+    h, w = image.shape[:2]
+    face = cv2.convexHull(landmarks[:, :2].astype(np.float32)).astype(np.int32)
+    x, y, fw, fh = cv2.boundingRect(face)
+    seed = np.full((h, w), cv2.GC_PR_BGD, np.uint8)
+    cv2.ellipse(seed, (x + fw // 2, y + int(.3 * fh)), (int(.78 * fw), int(.72 * fh)),
+                0, 0, 360, cv2.GC_PR_FGD, -1)
+    seed[:5] = cv2.GC_BGD
+    seed[:y + fh, :8] = cv2.GC_BGD
+    seed[:y + fh, w - 8:] = cv2.GC_BGD
+    inner = np.zeros((h, w), np.uint8)
+    cv2.fillConvexPoly(inner, face, 1)
+    seed[cv2.erode(inner, np.ones((9, 9), np.uint8)) > 0] = cv2.GC_FGD
+    cv2.setRNGSeed(0)
+    cv2.grabCut(cv2.cvtColor(image, cv2.COLOR_RGB2BGR), seed, None,
+                np.zeros((1, 65)), np.zeros((1, 65)), 8, cv2.GC_INIT_WITH_MASK)
+    mask = ((seed == cv2.GC_FGD) | (seed == cv2.GC_PR_FGD)).astype(np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN,
+                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE,
+                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    count, labels = cv2.connectedComponents(mask)
+    if count <= 1:
+        raise ValueError("Portrait segmentation produced no foreground component")
+    component = labels[int(landmarks[1, 1]), int(landmarks[1, 0])]
+    if component == 0:
+        raise ValueError("Portrait segmentation excluded the nose landmark")
+    mask = component == labels
+    return binary_fill_holes(mask)
+
+
+def background_plate(sharp, silhouette, scale):
+    """Keep the original painting fixed and inpaint a narrow rim beneath the moving figure."""
+    size = sharp.shape[1::-1]
+    figure = cv2.resize(silhouette.astype(np.uint8), size, interpolation=cv2.INTER_LINEAR)
+    grown = cv2.dilate(figure, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    radius = max(1, int(BACKGROUND_RIM * scale))
+    core = cv2.erode(figure, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * radius + 1,) * 2))
+    plate = cv2.inpaint(sharp, ((grown > 0) & (core == 0)).astype(np.uint8), 7, cv2.INPAINT_TELEA)
+    matte = cv2.GaussianBlur(figure.astype(np.float32), (0, 0), 1.3)
+    plate = np.where(matte[..., None] < .004, sharp, plate)
+    return plate, matte
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("portrait", choices=list(PORTRAITS))
@@ -97,6 +144,8 @@ def main():
     parser.add_argument("--stills", type=int, nargs="*")
     parser.add_argument("--geometry-only", action="store_true",
                         help="re-solve every frame of an existing run without drawing it and write geometry_recheck.csv/json there")
+    parser.add_argument("--mask-preview", action="store_true",
+                        help="write the segmented sitter and fixed background plate, then stop")
     parser.add_argument("--ffmpeg", type=Path, default=Path(".tools/ffmpeg-bin/ffmpeg.exe"))
     parser.add_argument("--audio", help="another recording for this painting (WAV); give --timing with it")
     parser.add_argument("--timing", help="timing.json (phones, words) aligned to --audio")
@@ -108,7 +157,7 @@ def main():
             parser.error("--audio needs --timing")
         setting = {k: v for k, v in setting.items() if k not in ("ravdess", "audio", "timing", "credit", "speech_end", "clip_seconds", "phones")}
         setting.update(audio=args.audio, timing=args.timing, credit=args.credit or args.audio)
-    out.mkdir(parents=True, exist_ok=bool(args.stills) or args.geometry_only)
+    out.mkdir(parents=True, exist_ok=bool(args.stills) or args.geometry_only or args.mask_preview)
 
     image = styles.working_image(name)
     sharp = styles.detail_image(name, UPSCALE)
@@ -123,6 +172,17 @@ def main():
     else:
         controls = portrait_controls(name, landmarks)
     p, t, c, anchors, stationary, region = build_rig(image, landmarks, controls=controls)
+    silhouette = figure_silhouette(image, landmarks)
+    plate, matte = background_plate(sharp, silhouette, float(np.mean(SCALE)))
+    if args.mask_preview:
+        tint = image.astype(float)
+        tint[~silhouette] = .35 * tint[~silhouette] + .65 * np.array([255, 0, 255])
+        Image.fromarray(tint.astype(np.uint8)).save(out / "silhouette.png")
+        Image.fromarray(255 * silhouette.astype(np.uint8)).save(out / "silhouette_mask.png")
+        Image.fromarray(plate).save(out / "background_plate.png")
+        print(json.dumps(dict(portrait=name, foreground_share=float(silhouette.mean()),
+                              background_rim_working_px=BACKGROUND_RIM)))
+        return
     rest_controls = p[c[:32]]
     tangent = rest_controls[6] - rest_controls[0]
     length = float(np.linalg.norm(tangent)); tangent /= length
@@ -182,6 +242,8 @@ def main():
     points = np.vstack([p, ring, extra])
     triangles = triangulate(points)
     fields = FaceFields(points, eyes, brows, cheeks)
+    matte_rgb = np.repeat((255 * matte).astype(np.uint8)[..., None], 3, axis=2)
+    rest_background = matte < .004
     eye_width = fields.eye_width
     eye_corner_ids = np.array([int(np.argmin(np.linalg.norm(points - corner, axis=1))) for eye in eyes.values() for corner in eye["corners"]])
 
@@ -231,15 +293,21 @@ def main():
         if args.geometry_only:
             return None, solved, dict(frame=index, time_seconds=float(times[index]), **geometry)
         warped, owner, _ = inverse_warp(sharp, points * SCALE, moved * SCALE, triangles)
+        cover = inverse_warp(matte_rgb, points * SCALE, moved * SCALE, triangles)[0][..., :1].astype(np.float32) / 255
         lip_points = moved[c[:32]] * SCALE
         gap = float(np.mean((moved[c[9:12]] - moved[c[2:5]]) @ normal) / length)
         closure = float(np.clip(1 - gap / .06, 0, 1))
         rendered, alpha = browning.dark_interior(warped, lip_points, shadow)
         rendered, _ = compressed_lip_contact(rendered, lip_points, closure)
+        rendered = np.clip(np.round(rendered * cover + plate * (1 - cover)), 0, 255).astype(np.uint8)
+        clear = rest_background & (cover[..., 0] < .004)
+        background_change = np.abs(rendered.astype(np.int16) - sharp.astype(np.int16))[clear]
         row = dict(frame=index, time_seconds=float(times[index]), head_angle_degrees=float(angle[index]), head_dx_px=float(shift[index, 0]),
                    head_dy_px=float(shift[index, 1]), brow=float(curves["brow"][index]), blink=float(curves["blink"][index]),
                    gaze_x=float(curves["gaze_x"][index]), lip_opening_px=float(opening_px[index]), loudness=float(curves["loudness"][index]),
-                   uncovered_pixels=int(np.sum(owner < 0)), interior_area_px=float(alpha.sum()), **geometry)
+                   uncovered_pixels=int(np.sum(owner < 0)), interior_area_px=float(alpha.sum()),
+                   background_change_levels=int(background_change.max()) if background_change.size else 0,
+                   verified_background_pixels=int(clear.sum()), **geometry)
         return rendered, solved, row
 
     cv2.setNumThreads(1)
@@ -297,6 +365,9 @@ def main():
         min_determinant=min(r["min_determinant"] for r in rows), max_head_fade_strain=peak("head_fade_strain"),
         max_boundary_strain=peak("max_boundary_strain"),
         max_eye_head_attachment_error=peak("eye_head_attachment_error"),
+        max_background_change_levels=max(r["background_change_levels"] for r in rows),
+        verified_background_pixels_min=min(r["verified_background_pixels"] for r in rows),
+        background_compositing="GrabCut sitter silhouette over fixed original painting; narrow silhouette rim inpainted",
         solver_failures=sum(r["solver_status"] == "line_search_failed" for r in rows),
         head_angle_range_degrees=[min(r["head_angle_degrees"] for r in rows), max(r["head_angle_degrees"] for r in rows)],
         max_head_shift_px=[peak("head_dx_px"), peak("head_dy_px")], max_lip_opening_px=peak("lip_opening_px"),

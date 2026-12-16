@@ -1,0 +1,18 @@
+Four full head and eye portrait animations rendered with tools/render_expressive_portrait.py.
+
+Artwork sources and licences:
+  Van Gogh 1889 and Mona Lisa: data/gallery/*_source.json and data/gallery/*_download.json.
+  Rembrandt 1659 and Vermeer Study of a Young Woman: data/styles/CREDITS.txt.
+
+Driving audio: RAVDESS (Livingstone & Russo 2018), CC BY-NC-SA 4.0.
+  Van Gogh: actor 7, DOGS ARE SITTING BY THE DOOR.
+  Rembrandt: actor 5, KIDS ARE TALKING BY THE DOOR.
+  Mona Lisa: actor 4, KIDS ARE TALKING BY THE DOOR.
+  Young Woman: actor 8, DOGS ARE SITTING BY THE DOOR.
+Dataset source: https://zenodo.org/records/1188976
+
+Speech-to-mouth alignment uses the prepared phone intervals in
+data/motion/ravdess/prepared/manifest.json. Head, jaw, cheek, brow, blink and gaze
+motion are deterministic authored rules driven by audio/alignment, not captured
+from the speaker or sitter. The cutout uses a face-seeded GrabCut matte; the
+background is a fixed plate with a narrow inpainted rim under the moving figure.
