@@ -1,0 +1,604 @@
+{
+ "transcript_words": 92,
+ "aligned_words": 92,
+ "words_in_order": true,
+ "unaligned_words": [],
+ "unknown_phone_intervals": 0,
+ "phones": 325,
+ "words_in_dictionary_order_note": "words_in_order compares the aligned word tier with the .lab",
+ "first_word_start": 1.06,
+ "last_word_end": 39.84,
+ "speech_seconds": 25.15000700000001,
+ "excerpt_seconds": 40.2,
+ "phone_seconds_min": 0.010000000000001563,
+ "phone_seconds_median": 0.060001000000006854,
+ "phone_seconds_max": 0.3000000000000007,
+ "phones_at_minimum_30ms": 64,
+ "phones_longer_than_400ms": [],
+ "bilabials": [
+  [
+   "B",
+   3.78,
+   3.9
+  ],
+  [
+   "M",
+   4.11,
+   4.27
+  ],
+  [
+   "P",
+   6.09,
+   6.16
+  ],
+  [
+   "B",
+   10.91,
+   10.95
+  ],
+  [
+   "B",
+   13.78,
+   13.88
+  ],
+  [
+   "M",
+   13.99,
+   14.14
+  ],
+  [
+   "M",
+   16.88,
+   16.96
+  ],
+  [
+   "P",
+   17.36,
+   17.46
+  ],
+  [
+   "B",
+   17.69,
+   17.77
+  ],
+  [
+   "M",
+   18.14,
+   18.21
+  ],
+  [
+   "B",
+   19.0,
+   19.09
+  ],
+  [
+   "M",
+   22.71,
+   22.78
+  ],
+  [
+   "M",
+   23.4,
+   23.6
+  ],
+  [
+   "P",
+   23.85,
+   23.9
+  ],
+  [
+   "M",
+   24.19,
+   24.22
+  ],
+  [
+   "B",
+   24.52,
+   24.63
+  ],
+  [
+   "B",
+   27.16,
+   27.19
+  ],
+  [
+   "M",
+   30.09,
+   30.21
+  ],
+  [
+   "P",
+   32.2,
+   32.25
+  ],
+  [
+   "M",
+   35.23,
+   35.27
+  ],
+  [
+   "M",
+   35.38,
+   35.47
+  ],
+  [
+   "M",
+   35.72,
+   35.85
+  ],
+  [
+   "M",
+   37.1,
+   37.24
+  ]
+ ],
+ "recogniser_check": {
+  "words_matched": 82,
+  "median_abs_start_difference_seconds": 0.08999999999999009,
+  "p90_abs_start_difference_seconds": 0.3090001999999916,
+  "max_abs_start_difference_seconds": 0.9000010000000138,
+  "note": "faster-whisper base.en word starts minus MFA word starts; the recogniser's word timings are themselves approximate"
+ },
+ "words": [
+  {
+   "word": "well",
+   "start": 1.06,
+   "end": 1.57
+  },
+  {
+   "word": "where",
+   "start": 2.55,
+   "end": 3.08
+  },
+  {
+   "word": "are",
+   "start": 3.18,
+   "end": 3.31
+  },
+  {
+   "word": "we",
+   "start": 3.31,
+   "end": 3.43
+  },
+  {
+   "word": "to",
+   "start": 3.43,
+   "end": 3.52
+  },
+  {
+   "word": "lay",
+   "start": 3.52,
+   "end": 3.71
+  },
+  {
+   "word": "the",
+   "start": 3.71,
+   "end": 3.78
+  },
+  {
+   "word": "blame",
+   "start": 3.78,
+   "end": 4.27
+  },
+  {
+   "word": "not",
+   "start": 5.57,
+   "end": 5.83
+  },
+  {
+   "word": "on",
+   "start": 5.83,
+   "end": 5.96
+  },
+  {
+   "word": "our",
+   "start": 5.96,
+   "end": 6.09
+  },
+  {
+   "word": "professors",
+   "start": 6.09,
+   "end": 6.52
+  },
+  {
+   "word": "not",
+   "start": 7.72,
+   "end": 8.01
+  },
+  {
+   "word": "on",
+   "start": 8.01,
+   "end": 8.12
+  },
+  {
+   "word": "our",
+   "start": 8.12,
+   "end": 8.25
+  },
+  {
+   "word": "reviewers",
+   "start": 8.25,
+   "end": 8.81
+  },
+  {
+   "word": "not",
+   "start": 9.19,
+   "end": 9.42
+  },
+  {
+   "word": "on",
+   "start": 9.42,
+   "end": 9.58
+  },
+  {
+   "word": "our",
+   "start": 9.58,
+   "end": 9.81
+  },
+  {
+   "word": "writers",
+   "start": 9.81,
+   "end": 10.32
+  },
+  {
+   "word": "but",
+   "start": 10.91,
+   "end": 11.02
+  },
+  {
+   "word": "on",
+   "start": 11.02,
+   "end": 11.27
+  },
+  {
+   "word": "words",
+   "start": 11.27,
+   "end": 11.76
+  },
+  {
+   "word": "it",
+   "start": 12.81,
+   "end": 12.91
+  },
+  {
+   "word": "is",
+   "start": 12.91,
+   "end": 13.03
+  },
+  {
+   "word": "words",
+   "start": 13.03,
+   "end": 13.45
+  },
+  {
+   "word": "that",
+   "start": 13.45,
+   "end": 13.58
+  },
+  {
+   "word": "are",
+   "start": 13.58,
+   "end": 13.71
+  },
+  {
+   "word": "to",
+   "start": 13.71,
+   "end": 13.78
+  },
+  {
+   "word": "blame",
+   "start": 13.78,
+   "end": 14.14
+  },
+  {
+   "word": "they",
+   "start": 15.26,
+   "end": 15.35
+  },
+  {
+   "word": "are",
+   "start": 15.35,
+   "end": 15.42
+  },
+  {
+   "word": "the",
+   "start": 15.42,
+   "end": 15.51
+  },
+  {
+   "word": "wildest",
+   "start": 15.51,
+   "end": 16.07
+  },
+  {
+   "word": "freest",
+   "start": 16.07,
+   "end": 16.53
+  },
+  {
+   "word": "most",
+   "start": 16.88,
+   "end": 17.17
+  },
+  {
+   "word": "irresponsible",
+   "start": 17.17,
+   "end": 17.88
+  },
+  {
+   "word": "most",
+   "start": 18.14,
+   "end": 18.4
+  },
+  {
+   "word": "unteachable",
+   "start": 18.4,
+   "end": 19.28
+  },
+  {
+   "word": "of",
+   "start": 19.62,
+   "end": 19.73
+  },
+  {
+   "word": "all",
+   "start": 19.73,
+   "end": 19.96
+  },
+  {
+   "word": "things",
+   "start": 19.96,
+   "end": 20.18
+  },
+  {
+   "word": "of",
+   "start": 21.04,
+   "end": 21.24
+  },
+  {
+   "word": "course",
+   "start": 21.24,
+   "end": 21.75
+  },
+  {
+   "word": "you",
+   "start": 22.13,
+   "end": 22.21
+  },
+  {
+   "word": "can",
+   "start": 22.21,
+   "end": 22.33
+  },
+  {
+   "word": "catch",
+   "start": 22.33,
+   "end": 22.65
+  },
+  {
+   "word": "them",
+   "start": 22.65,
+   "end": 22.78
+  },
+  {
+   "word": "and",
+   "start": 22.78,
+   "end": 22.92
+  },
+  {
+   "word": "sort",
+   "start": 22.92,
+   "end": 23.27
+  },
+  {
+   "word": "them",
+   "start": 23.27,
+   "end": 23.6
+  },
+  {
+   "word": "and",
+   "start": 23.71,
+   "end": 23.85
+  },
+  {
+   "word": "place",
+   "start": 23.85,
+   "end": 24.13
+  },
+  {
+   "word": "them",
+   "start": 24.13,
+   "end": 24.22
+  },
+  {
+   "word": "in",
+   "start": 24.22,
+   "end": 24.32
+  },
+  {
+   "word": "alphabetical",
+   "start": 24.32,
+   "end": 24.95
+  },
+  {
+   "word": "order",
+   "start": 24.95,
+   "end": 25.36
+  },
+  {
+   "word": "in",
+   "start": 25.48,
+   "end": 25.66
+  },
+  {
+   "word": "dictionaries",
+   "start": 25.66,
+   "end": 26.3
+  },
+  {
+   "word": "but",
+   "start": 27.16,
+   "end": 27.29
+  },
+  {
+   "word": "words",
+   "start": 27.29,
+   "end": 27.64
+  },
+  {
+   "word": "do",
+   "start": 27.68,
+   "end": 27.83
+  },
+  {
+   "word": "not",
+   "start": 27.83,
+   "end": 28.11
+  },
+  {
+   "word": "live",
+   "start": 28.11,
+   "end": 28.3
+  },
+  {
+   "word": "in",
+   "start": 28.3,
+   "end": 28.44
+  },
+  {
+   "word": "dictionaries",
+   "start": 28.44,
+   "end": 29.1
+  },
+  {
+   "word": "they",
+   "start": 29.62,
+   "end": 29.75
+  },
+  {
+   "word": "live",
+   "start": 29.75,
+   "end": 29.92
+  },
+  {
+   "word": "in",
+   "start": 29.92,
+   "end": 30.03
+  },
+  {
+   "word": "the",
+   "start": 30.03,
+   "end": 30.09
+  },
+  {
+   "word": "mind",
+   "start": 30.09,
+   "end": 30.6
+  },
+  {
+   "word": "if",
+   "start": 31.73,
+   "end": 31.85
+  },
+  {
+   "word": "you",
+   "start": 31.85,
+   "end": 31.91
+  },
+  {
+   "word": "want",
+   "start": 31.91,
+   "end": 32.2
+  },
+  {
+   "word": "proof",
+   "start": 32.2,
+   "end": 32.43
+  },
+  {
+   "word": "of",
+   "start": 32.43,
+   "end": 32.54
+  },
+  {
+   "word": "this",
+   "start": 32.54,
+   "end": 32.79
+  },
+  {
+   "word": "consider",
+   "start": 33.55,
+   "end": 34.08
+  },
+  {
+   "word": "how",
+   "start": 34.08,
+   "end": 34.27
+  },
+  {
+   "word": "often",
+   "start": 34.27,
+   "end": 34.9
+  },
+  {
+   "word": "in",
+   "start": 35.03,
+   "end": 35.23
+  },
+  {
+   "word": "moments",
+   "start": 35.23,
+   "end": 35.61
+  },
+  {
+   "word": "of",
+   "start": 35.61,
+   "end": 35.67
+  },
+  {
+   "word": "emotion",
+   "start": 35.67,
+   "end": 36.3
+  },
+  {
+   "word": "when",
+   "start": 36.8,
+   "end": 37.0
+  },
+  {
+   "word": "we",
+   "start": 37.0,
+   "end": 37.1
+  },
+  {
+   "word": "most",
+   "start": 37.1,
+   "end": 37.68
+  },
+  {
+   "word": "need",
+   "start": 37.68,
+   "end": 37.97
+  },
+  {
+   "word": "words",
+   "start": 37.97,
+   "end": 38.45
+  },
+  {
+   "word": "we",
+   "start": 39.0,
+   "end": 39.08
+  },
+  {
+   "word": "find",
+   "start": 39.08,
+   "end": 39.54
+  },
+  {
+   "word": "none",
+   "start": 39.54,
+   "end": 39.84
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+Virginia Woolf talking-portrait demo: sources, rights and hashes (prepared 2026-12-07)
+
+WHAT THIS IS
+A mesh-warped painting driven by phoneme timing from a real recording. Lip shapes, jaw and head motion are
+authored poses timed by forced alignment of the audio. It is not a reconstruction of how Virginia Woolf moved.
+
+AUDIO
+Title: "Craftsmanship", Virginia Woolf, BBC radio series "Words Fail Me", broadcast 29 April 1937.
+  The surviving part of the talk, 7 min 38.95 s. Widely described as the only surviving recording of her voice.
+File page: https://commons.wikimedia.org/wiki/File:On_Craftsmanship_-_the_only_surviving_recording_of_Virginia_Woolf.flac
+Download: https://upload.wikimedia.org/wikipedia/commons/f/f2/On_Craftsmanship_-_the_only_surviving_recording_of_Virginia_Woolf.flac
+Local file: runs/woolf_1937/source/woolf_craftsmanship_1937_original.flac (FLAC, 44.1 kHz stereo, 20,301,622 bytes)
+SHA-1 (matches Commons): 632f286ca298e3191a1ebdedee531e26e406c96c
+SHA-256: 84e8625625b693c3dbb56a45fc8bac61efc6a44acbb5715672cdb1c113737c9b
+Downloaded 2026-12-07 with the user agent "PortraitResearch/1.0 academic project".
+Rights statement on the file page: {{PD-UK-audio}} {{PD-1996}} {{PD-US-record}} (public domain, per Wikimedia Commons).
+Caveats: Commons gives a SoundCloud upload (soundcloud.com/brainpicker) as its source, not the BBC or the British
+  Library, so this is a copy of unknown generation. The United States tags on the page look doubtful for a 1937
+  recording of a text first printed in 1942, and were not checked with anyone qualified. Treat the audio as
+  "public domain according to Wikimedia Commons; used here for a class project", not as cleared for redistribution.
+Saved page metadata: runs/woolf_1937/source/commons_audio_metadata.json
+
+EXCERPT
+197.0 s to 237.2 s of the recording (40.2 s), "Well, where are we to lay the blame? ... we find none."
+  runs/woolf_1937/audio/woolf_excerpt_197.0-237.2_original.wav   cut only, as downloaded (44.1 kHz stereo)
+      SHA-256 7727245b9965e2ef4737ddfae9521c7600d35c7029d39fb88a070671bebf1689
+  runs/woolf_1937/audio/woolf_excerpt_mono16k.wav                cut, mono, 16 kHz; used for alignment
+      SHA-256 aac6b3bac61170eee3de27c57faf16cbb564ee5886712240d09d21b0dd578619
+  runs/woolf_1937/audio/woolf_excerpt_gain11dB.wav               cut, +11 dB gain, nothing else; used in the video
+      SHA-256 99f6562b1a19ad69135283de50b9591aeecd3b7e6e9ffed05afbc78324a0704d
+No noise reduction is applied. A light cleanup (70 Hz high-pass, mild FFmpeg afftdn, loudness normalisation) was
+tried on a 56 s cut and dropped: the recogniser's mean word confidence went from 0.890 to 0.876, so it did not help.
+The excerpt peaks at -14 dBFS as downloaded, hence the gain.
+The excerpt stops at 237.2 s because the downloaded file repeats itself just after: about 239.6-241.1 s
+("there at our dis-") plays twice, with a matching loudness contour, which looks like a skipped groove in the transfer.
+
+TRANSCRIPT
+Published text: https://en.wikisource.org/wiki/Craftsmanship (saved as runs/woolf_1937/source/wikisource_craftsmanship_raw.txt);
+  the essay was printed in The Death of the Moth and Other Essays (1942).
+Recogniser: faster-whisper, model Systran/faster-whisper-base.en from .tools/whisper, run on CPU.
+Final transcript and the notes on how it differs from the published text: runs/woolf_1937/transcript/
+
+PAINTING
+Roger Fry (1866-1934), Virginia Woolf, c. 1917, oil on board. Image-library listings (Bridgeman LMG109244) give it
+  as on loan to Leeds Museums and Galleries (Leeds Art Gallery); Commons cites the Leeds art-prints site as its source.
+File page: https://commons.wikimedia.org/wiki/File:Roger_Fry_-_Virginia_Woolf.jpg
+Download: https://upload.wikimedia.org/wikipedia/commons/9/97/Roger_Fry_-_Virginia_Woolf.jpg
+Local file: runs/woolf_1937/source/fry_virginia_woolf_c1917.jpg (465 x 600 pixels, 69,932 bytes)
+SHA-1 (matches Commons): f9015f736a9f1f05ca238159497c43837196f585
+SHA-256: 1c8b1a637265b1944d84a435e9158196778a341b629c2c4cb616f2ca172289a5
+Rights statement on the file page: {{PD-Art|PD-old-auto-expired|deathyear=1934}} (public domain; the artist died in 1934).
+Caveats: the date "c. 1917" and the medium come from Commons and print-seller listings, not from a museum catalogue
+  record; one listing calls the painting undated. The only free copy found is 465 x 600 pixels, so the 896 x 1120
+  video is an enlargement of about 2.3 times.
+Saved page metadata: runs/woolf_1937/source/commons_painting_metadata.json

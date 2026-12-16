@@ -1,0 +1,10 @@
+{
+  "coordinate_space": "448x560 working crop of the Fry painting (runs/woolf_1937/rig/painting_crop.png)",
+  "note": "Placed by inspecting an enlarged, gridded view of the painted mouth. MediaPipe found the face and the jaw outline well, but its lip points sat a few pixels off the painted lips, so the lip controls follow the dark seam between the lips (inner) and the edge of the red paint (outer). Not reviewed by a person.",
+  "annotator": "Claude, by image inspection, 2026-12-07",
+  "review_status": "PROVISIONAL",
+  "inner_upper": [[181, 264.2], [186, 262.6], [192, 261.8], [199, 261.0], [207, 260.0], [219, 258.6], [231, 258.2]],
+  "inner_lower": [[181, 264.6], [186, 264.4], [192, 264.0], [199, 263.2], [207, 261.9], [219, 260.3], [231, 258.6]],
+  "outer_upper": [[179, 264.5], [182.5, 257.5], [188, 253.5], [197.5, 254.8], [208, 252.2], [221, 254.5], [233.5, 258.3]],
+  "outer_lower": [[179, 264.7], [183.5, 271], [191.5, 276.5], [201, 278.8], [211, 278], [223, 268.5], [233.5, 258.6]]
+}

@@ -4,3 +4,5 @@ data/styles/*.jpg filter=lfs diff=lfs merge=lfs -text
 runs/expressive-styles-001/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 runs/expressive-styles-002/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 runs/expressive-styles-003/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+runs/woolf_1937/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+presentation/talking_portraits.pptx filter=lfs diff=lfs merge=lfs -text
