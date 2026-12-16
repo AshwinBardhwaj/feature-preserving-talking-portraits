@@ -121,7 +121,7 @@ def motion(name,duration=None):
     if name in ART_CLIPS:
         manifest=json.loads(Path('data/motion/ravdess/prepared/manifest.json').read_text())
         clip=next(c for c in manifest['clips'] if c['id']==ART_CLIPS[name])
-        audio=Path(clip['audio_path']);duration=sf.info(audio).duration
+        audio=Path(clip['audio_path'].replace('\\','/'));duration=sf.info(audio).duration  # manifest was written on Windows
         times=(np.arange(int(np.ceil(duration*30)))+.5)/30
         query,inverse=np.unique(np.clip(times,0,duration),return_inverse=True)
         with np.load('runs/video-motion-pilot-001/contextual.npz') as model:

@@ -1,5 +1,5 @@
 """Matched-motion ablation: uniform, authored, automatic, directional ARAP."""
-import argparse,json,time,subprocess
+import argparse,json,time,subprocess,shutil
 from pathlib import Path
 import cv2
 import numpy as np
@@ -8,13 +8,16 @@ from .gallery import (ART_CLIPS,TITLES,portrait_controls,build_rig,motion,target
 from .arap import Solver,rotations
 from .brushstroke import triangle_stiffness
 from .composite import make_interior_patch,textured_interior,compressed_lip_contact
-from .dental import fit_dental_model,render_dental_interior
+from . import dental,painted_dental
 from .mesh import edge_matrices
 from .validation import geometry_metrics,passes_geometry,validate_mask
 from .warp import inverse_warp
 from .io import save_json,digest
 
 MODES=['uniform','manual','auto','anisotropic']
+# Mouth-interior renderers. 'painted' is the default; '3d' reproduces the
+# published procedural crowns.
+TEETH={'painted':painted_dental,'3d':dental}
 LABELS=['Uniform ARAP','Authored mask','Automatic texture weighting','Directional texture weighting']
 # Hand-selected image-space polygons, fixed before looking at ablation scores.
 # These are an authored baseline, not user-drawn masks or anatomical truth.
@@ -79,7 +82,8 @@ def maps(out,source,mask,configurations,p,t):
              **{mode+'_metrics':v[1] for mode,v in configurations.items()})
 
 
-def run(name,output='brushstroke-001',probe=False,override_path=None):
+def run(name,output='brushstroke-001',probe=False,override_path=None,teeth='painted'):
+    renderer=TEETH[teeth]
     source,p,t,c,a,stationary,times,targets,width,normal,audio,provenance,mask,configurations=setup(name,override_path)
     gates=json.loads(Path('runs/m1-vermeer-static-001/config.json').read_text())['gates']
     solvers={mode:Solver(p,t,c,a,width,100,weights=weights,metrics=metric)
@@ -105,7 +109,7 @@ def run(name,output='brushstroke-001',probe=False,override_path=None):
     outside=np.array([cv2.pointPolygonTest(poly,tuple(map(float,q)),True)<-1 for q in centers])
     evaluation=area*(~stationary)*outside*configurations['auto'][2]['score']
     assert evaluation.sum()>0
-    patch=make_interior_patch(source,p[c]);dental=fit_dental_model(source,p[c]);previous={m:p.copy() for m in MODES}
+    patch=make_interior_patch(source,p[c]);dental=renderer.fit_dental_model(source,p[c]);previous={m:p.copy() for m in MODES}
     rows={m:[] for m in MODES};writers={}
     for mode in MODES:
         writers[mode]=cv2.VideoWriter(str(out/(mode+'_silent.mp4')),cv2.VideoWriter_fourcc(*'mp4v'),30,(448,600))
@@ -131,7 +135,7 @@ def run(name,output='brushstroke-001',probe=False,override_path=None):
             gap=np.mean((target[9:12]-target[2:5])@normal)/width;closure=float(np.clip(1-gap/.06,0,1))
             rendered=np.round(warped.astype(float)+(rendered.astype(float)-warped)*(1-closure)).astype('uint8')
             rendered,_=compressed_lip_contact(rendered,v[c],closure)
-            rendered,dental_alpha,_=render_dental_interior(rendered,v[c],dental,closure)
+            rendered,dental_alpha,_=renderer.render_dental_interior(rendered,v[c],dental,closure)
             rendered,_=compressed_lip_contact(rendered,v[c],closure)
             row['mask_pass']=validate_mask(np.maximum(alpha*(1-closure),dental_alpha),v[c])['mask_pass']
             protected=(owner>=0)&stationary[np.maximum(owner,0)]
@@ -149,7 +153,9 @@ def run(name,output='brushstroke-001',probe=False,override_path=None):
         if index%30==0:print(name,index,'/',len(times),'failures',{m:sum(not r['accepted'] for r in rs) for m,rs in rows.items()},flush=True)
     for writer in writers.values():writer.release()
     comparison.release()
-    ff=str(Path('.tools/aligner/Library/bin/ffmpeg.exe').resolve())
+    bundled=Path('.tools/aligner/Library/bin/ffmpeg.exe')
+    ff=str(bundled.resolve()) if bundled.exists() else shutil.which('ffmpeg')
+    if ff is None:raise FileNotFoundError('ffmpeg not found (bundled aligner copy or PATH)')
     for mode in MODES+['comparison']:
         subprocess.run([ff,'-v','error','-nostdin','-y','-i',str(out/(mode+'_silent.mp4')),'-i',str(audio),
             '-map','0:v:0','-map','1:a:0','-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k',
@@ -167,7 +173,7 @@ def run(name,output='brushstroke-001',probe=False,override_path=None):
             render_p95_seconds=float(np.percentile([r['render_seconds'] for r in rs],95)))
     save_json(out/'run.json',dict(portrait=name,variants=summary,provenance=provenance,source_sha256=digest(out/'source.png'),
         override_sha256=digest(override_path) if override_path else None,
-        target_sha256=digest(out/'targets.npz'),audio_sha256=digest(audio),gain=4,anisotropy=.8,
+        target_sha256=digest(out/'targets.npz'),audio_sha256=digest(audio),gain=4,anisotropy=.8,teeth=teeth,
         fairness='identical mesh/targets/audio/teeth/anchors/control weight; equal area-weighted mean rigidity on moving triangles; auto/aniso equal trace',
         source_frame='all tensors/material axes fixed in source painting; no per-frame texture recomputation',
         interpretation='strain is a deformation proxy, not human brushstroke quality; visual review pending; no training or timing change'))
@@ -177,6 +183,7 @@ def run(name,output='brushstroke-001',probe=False,override_path=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('portraits',nargs='+',choices=list(ART_CLIPS));parser.add_argument('--probe',action='store_true');parser.add_argument('--output',default='brushstroke-001')
     parser.add_argument('--override-mask',type=Path)
+    parser.add_argument('--teeth',choices=list(TEETH),default='painted',help="mouth interior: painted (default) or the published 3d crowns")
     args=parser.parse_args()
     if args.override_mask and len(args.portraits)!=1:parser.error('Apply an override to one matching portrait at a time')
-    for name in args.portraits:run(name,args.output,args.probe,args.override_mask)
+    for name in args.portraits:run(name,args.output,args.probe,args.override_mask,args.teeth)
