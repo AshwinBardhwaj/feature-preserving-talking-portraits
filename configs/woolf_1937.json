@@ -1,0 +1,34 @@
+{
+  "name": "Virginia Woolf, BBC talk 'Craftsmanship', 1937",
+  "label": "Mesh-warped painting driven by phoneme timing from a real recording. Not a reconstruction of how Virginia Woolf actually moved.",
+  "fps": 30,
+  "crop_xyxy": [40, 0, 424, 480],
+  "crop_size": [448, 560],
+  "excerpt": {
+    "start_seconds_in_recording": 197.0,
+    "end_seconds_in_recording": 237.2,
+    "duration_seconds": 40.2
+  },
+  "painting": {
+    "artist": "Roger Fry (1866-1934)",
+    "title": "Virginia Woolf",
+    "medium": "oil on board",
+    "year": "c. 1917",
+    "collection": "Private collection, on loan to Leeds Museums and Galleries (Leeds Art Gallery), per the Bridgeman Images listing LMG109244",
+    "digital_image": "https://commons.wikimedia.org/wiki/File:Roger_Fry_-_Virginia_Woolf.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/97/Roger_Fry_-_Virginia_Woolf.jpg",
+    "sha1": "f9015f736a9f1f05ca238159497c43837196f585",
+    "sha256": "1c8b1a637265b1944d84a435e9158196778a341b629c2c4cb616f2ca172289a5",
+    "rights": "Wikimedia Commons: PD-Art, PD-old-auto-expired (artist died 1934). Photographic reproduction of a two-dimensional public-domain painting."
+  },
+  "audio": {
+    "title": "Craftsmanship, BBC series 'Words Fail Me', broadcast 29 April 1937 (surviving part, 7 min 39 s)",
+    "source": "https://commons.wikimedia.org/wiki/File:On_Craftsmanship_-_the_only_surviving_recording_of_Virginia_Woolf.flac",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f2/On_Craftsmanship_-_the_only_surviving_recording_of_Virginia_Woolf.flac",
+    "sha1": "632f286ca298e3191a1ebdedee531e26e406c96c",
+    "sha256": "84e8625625b693c3dbb56a45fc8bac61efc6a44acbb5715672cdb1c113737c9b",
+    "rights": "Wikimedia Commons tags: PD-UK-audio, PD-1996, PD-US-record. Commons gives a SoundCloud upload as its source, not the BBC or British Library.",
+    "published_text": "https://en.wikisource.org/wiki/Craftsmanship",
+    "processing": "Excerpt cut without filtering. The video uses the excerpt with 11 dB of gain and nothing else; no noise reduction, no TTS, no voice cloning."
+  }
+}

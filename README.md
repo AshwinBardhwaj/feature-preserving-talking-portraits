@@ -4,6 +4,8 @@ Classical, controllable portrait animation for CS180/280A. The pipeline aligns s
 
 This repository contains source, configuration, tests, and text reports. Downloaded datasets, audio/video, model files, rendered runs, review archives, and the machine-specific implementation handoff are kept out of Git. Follow the dataset and artwork source notes in the reports and proposal source before reproducing experiments.
 
+The gallery assets are tracked with Git LFS. Install Git LFS and use `git lfs pull` after cloning. The video-motion pilot also checks in its prepared RAVDESS motion set and the specific held-out audio/video, mesh, portrait, and fitted contextual model needed for its review render. Install FFmpeg and make `ffmpeg` available on `PATH` if `.tools/aligner/Library/bin/ffmpeg.exe` is absent.
+
 ## Reproduce
 
 From the project directory in PowerShell (Python 3.11):

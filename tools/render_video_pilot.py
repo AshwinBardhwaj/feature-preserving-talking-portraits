@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import subprocess
 import zipfile
+import shutil
 
 import cv2
 import matplotlib
@@ -47,14 +48,16 @@ def main():
     clip = next(c for c in manifest['clips'] if c['id'] == '03-01-01-01-01-01-02')
     assert clip['split'] == 'test'
     stem = '01'+clip['id'][2:]
-    with zipfile.ZipFile(root/'Video_Speech_Actor_02.zip') as archive:
-        name = next(n for n in archive.namelist() if Path(n).name == stem+'.mp4' and '__MACOSX' not in n)
-        video = root/(stem+'.mp4')
-        video.write_bytes(archive.read(name))
+    video = root/(stem+'.mp4')
+    if not video.is_file():
+        with zipfile.ZipFile(root/'Video_Speech_Actor_02.zip') as archive:
+            name = next(n for n in archive.namelist() if Path(n).name == stem+'.mp4' and '__MACOSX' not in n)
+            video.write_bytes(archive.read(name))
     capture = cv2.VideoCapture(str(video))
     fps = 30
     duration = sf.info(clip['audio_path']).duration
-    ffmpeg = str(Path('.tools/aligner/Library/bin/ffmpeg.exe').resolve())
+    local_ffmpeg = Path('.tools/aligner/Library/bin/ffmpeg.exe').resolve()
+    ffmpeg = str(local_ffmpeg if local_ffmpeg.is_file() else shutil.which('ffmpeg') or 'ffmpeg')
     decoded = subprocess.run([ffmpeg, '-v', 'error', '-i', str(video), '-vn', '-ar', '16000',
         '-ac', '1', '-f', 'f32le', 'pipe:1'], capture_output=True, check=True).stdout
     sound_video = np.frombuffer(decoded, dtype='<f4')

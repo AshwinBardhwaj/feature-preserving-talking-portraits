@@ -30,6 +30,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--folder", type=Path, default=Path("runs/feature_preserving_review/triptych_three_model"))
     parser.add_argument("--echomimic-label", default="EchoMimic V1 (diffusion)")
+    parser.add_argument("--third-short", default="EchoMimic", help="Bar-chart tick label for the third model")
+    parser.add_argument("--third-note", help="Footnote about the third model; may contain {agreement}. "
+                        "Default is the EchoMimic V1 note.")
     args = parser.parse_args()
     poster = np.asarray(Image.open(args.folder / "brushstroke_triptych_three_model_peak.png").convert("RGB"))
     metrics = json.loads((args.folder / "metrics.json").read_text())
@@ -66,7 +69,7 @@ def main():
         for x, v in enumerate(values):
             ax.text(x, v + .025 * max(values), fmt.format(v), ha="center", va="bottom", fontsize=25)
         ax.set_ylim(0, max(values) * 1.2)
-        ax.set_xticks(range(3)); ax.set_xticklabels(["Ours", "SadTalker", "EchoMimic"], fontsize=23)
+        ax.set_xticks(range(3)); ax.set_xticklabels(["Ours", "SadTalker", args.third_short], fontsize=23)
         ax.tick_params(axis="x", length=0, pad=10)
         ax.set_title(title, fontsize=29, pad=40, fontweight="bold")
         ax.text(.5, 1.05, unit, transform=ax.transAxes, ha="center", va="bottom", fontsize=20, color=SOFT)
@@ -74,8 +77,9 @@ def main():
     agreement = means["echomimic"]["turban_flow_consistent_fraction"]
     fig.text(.035, .030, "Arrows: stroke tangents detected in the source, carried into each frame by dense optical flow.  Bars: mean over all frames in the turban patch, "
              "rigid head rotation removed; lower is better.  Same source, audio and timing.", fontsize=19, color=SOFT)
-    fig.text(.035, .008, f"EchoMimic re-synthesises and re-poses the head, so flow can follow only {agreement:.0%} of the patch (100% for the other two): "
-             "its bars show that the original brushwork is not retained, not a precise strain value.", fontsize=19, color=SOFT)
+    note = args.third_note or ("EchoMimic re-synthesises and re-poses the head, so flow can follow only {agreement} of the patch (100% for the other two): "
+                               "its bars show that the original brushwork is not retained, not a precise strain value.")
+    fig.text(.035, .008, note.format(agreement=f"{agreement:.0%}"), fontsize=19, color=SOFT)
     out = args.folder / "three_model_comparison"
     fig.savefig(out.with_suffix(".png"), dpi=200)
     fig.savefig(out.with_suffix(".pdf"))
